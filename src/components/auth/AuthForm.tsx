@@ -33,6 +33,15 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
+    if (!auth) {
+        toast({
+            title: 'Erro de Configuração',
+            description: 'A autenticação do Firebase não foi inicializada corretamente.',
+            variant: 'destructive',
+        });
+        setLoading(false);
+        return;
+    }
     try {
       const userCredential =
         mode === 'login'

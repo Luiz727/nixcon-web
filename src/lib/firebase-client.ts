@@ -11,7 +11,24 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const auth = getAuth(app);
+let app;
+if (!getApps().length) {
+  if (
+    !firebaseConfig.apiKey ||
+    !firebaseConfig.projectId ||
+    !firebaseConfig.appId
+  ) {
+    console.error(
+      'Firebase config is not set. Please make sure you have a .env.local file with the correct variables.'
+    );
+    app = null;
+  } else {
+    app = initializeApp(firebaseConfig);
+  }
+} else {
+  app = getApp();
+}
+
+const auth = app ? getAuth(app) : null;
 
 export { app, auth };

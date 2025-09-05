@@ -23,7 +23,9 @@ export default function UserNav() {
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-      await signOut(auth);
+      if(auth) {
+        await signOut(auth);
+      }
       router.push('/login');
       router.refresh();
     } catch (error) {
