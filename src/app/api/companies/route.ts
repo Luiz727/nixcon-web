@@ -1,33 +1,27 @@
-'''
 // src/app/api/companies/route.ts
-import { NextResponse } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 import { Pool } from 'pg';
-import { auth } from '@/lib/firebase-admin'; // We will create this helper next
+import admin from '@/lib/firebase-admin';
 
-// Initialize pg Pool
+// Use the connection string from environment variables
 const pool = new Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASS,
-  port: Number(process.env.DB_PORT) || 5432,
+  connectionString: process.env.POSTGRES_URL,
 });
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   let decodedToken;
   try {
-    // First, we get the user session from the request headers
     const token = request.headers.get('Authorization')?.split('Bearer ')[1];
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    decodedToken = await auth.verifyIdToken(token);
+    decodedToken = await admin.auth().verifyIdToken(token);
   } catch (error) {
     console.error('Error verifying auth token:', error);
     return NextResponse.json({ error: 'Invalid token' }, { status: 403 });
   }
 
-  const { uid } = decodedToken;
+  const { uid: profileId } = decodedToken; // The Firebase UID is the profile ID
   const { name } = await request.json();
 
   if (!name || typeof name !== 'string' || name.trim().length === 0) {
@@ -38,28 +32,17 @@ export async function POST(request: Request) {
   try {
     await client.query('BEGIN');
 
-    // 1. Get the profile_id from the user's firebase_uid
-    const profileResult = await client.query(
-      'SELECT id FROM profiles WHERE firebase_uid = $1',
-      [uid]
-    );
-
-    if (profileResult.rows.length === 0) {
-      throw new Error('User profile not found in database.');
-    }
-    const profileId = profileResult.rows[0].id;
-
-    // 2. Insert the new company
+    // 1. Insert the new company
     const companyInsertResult = await client.query(
       'INSERT INTO companies (name) VALUES ($1) RETURNING id, name',
       [name.trim()]
     );
     const newCompany = companyInsertResult.rows[0];
 
-    // 3. Create the association in user_companies
+    // 2. Create the association in user_companies using the profileId (Firebase UID)
     await client.query(
       'INSERT INTO user_companies (profile_id, company_id, role) VALUES ($1, $2, $3)',
-      [profileId, newCompany.id, 'admin']
+      [profileId, newCompany.id, 'admin'] // Use profileId directly
     );
 
     await client.query('COMMIT');
@@ -75,4 +58,3 @@ export async function POST(request: Request) {
     client.release();
   }
 }
-'''

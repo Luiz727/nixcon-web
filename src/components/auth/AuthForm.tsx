@@ -18,7 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Loader2, Nfc } from 'lucide-react';
 import Link from 'next/link';
-import { auth } from '@/lib/firebase-client'; // Use Firebase client
+import { auth } from '@/lib/firebase-client';
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
@@ -45,14 +45,33 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
     if (mode === 'login') {
       try {
-        await signInWithEmailAndPassword(auth, values.email, values.password);
+        const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
+        const user = userCredential.user;
+
+        // Get the ID token from the user
+        const idToken = await user.getIdToken();
+
+        // Call the session login API route to set the session cookie
+        const sessionResponse = await fetch('/api/auth/session-login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ idToken }),
+        });
+
+        if (!sessionResponse.ok) {
+          throw new Error('Falha ao criar a sessÃ£o de login.');
+        }
+
         toast({ title: 'Login bem-sucedido!', description: 'Redirecionando...' });
         router.push('/dashboard');
-        router.refresh();
+        router.refresh(); // Refresh to ensure server components re-render with the new session
+
       } catch (error: any) {
         toast({
           title: 'Erro de autenticaÃ§Ã£o',
-          description: error.message, // Firebase provides descriptive error messages
+          description: error.message, 
           variant: 'destructive',
         });
       }
@@ -61,25 +80,21 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
         const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
         const user = userCredential.user;
 
-        // Send verification email
         await sendEmailVerification(user);
 
-        // Get the Firebase ID token
         const token = await user.getIdToken();
 
-        // Call API route to create profile
         const profileResponse = await fetch('/api/profiles', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`,
           },
-          body: JSON.stringify({ email: user.email }), // Send necessary user info
+          body: JSON.stringify({ email: user.email }),
         });
 
         if (!profileResponse.ok) {
           const errorData = await profileResponse.json();
-          // This will show the error from our API route
           throw new Error(errorData.error || 'Falha ao criar o perfil de usuÃ¡rio.');
         }
 
@@ -88,7 +103,7 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
           description: "Enviamos um link de confirmaÃ§Ã£o para o seu e-mail.",
         });
         
-        router.push('/login'); // Redirect to login after signup
+        router.push('/login');
 
       } catch (error: any) {
         toast({ 
