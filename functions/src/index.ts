@@ -1,6 +1,5 @@
-import { onUserCreate } from "firebase-functions/v2/auth";
+import { beforeUserCreated } from "firebase-functions/v2/identity";
 import { initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
 import { Pool } from "pg";
 import { setGlobalOptions } from "firebase-functions/v2";
 
@@ -19,7 +18,7 @@ const pool = new Pool({
   port: Number(process.env.DB_PORT) || 5432,
 });
 
-export const syncuserprofile = onUserCreate(async (event) => {
+export const syncuserprofile = beforeUserCreated(async (event) => {
   const { uid, email } = event.data;
   
   if (!email) {
@@ -61,16 +60,10 @@ export const syncuserprofile = onUserCreate(async (event) => {
   } catch (error) {
     await client.query("ROLLBACK");
     console.error(`Error syncing user ${uid}:`, error);
-    // To ensure data consistency, we delete the Firebase user if the DB transaction fails.
-    // This allows the user to try signing up again.
-    try {
-      await getAuth().deleteUser(uid);
-      console.log(`Rolled back transaction and deleted user ${uid} due to error.`);
-    } catch (deleteError) {
-      console.error(`Failed to delete user ${uid} after DB error:`, deleteError);
-    }
-    
-    throw error; // Re-throw to signal failure to the Functions runtime
+    // To ensure data consistency, we can't delete the user here because this trigger runs *before* creation.
+    // Instead, we prevent the user from being created by throwing the error.
+    // The user will see a generic error message on the client and can try signing up again.
+    throw new Error(`Failed to create user profile in database: ${error}`);
   } finally {
     client.release();
   }

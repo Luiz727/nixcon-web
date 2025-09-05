@@ -1,12 +1,64 @@
 'use client';
 
+import { useState } from 'react';
 import { useCompany } from '@/contexts/CompanyContext';
+import { useAuth } from '@/contexts/AuthContext'; // Import useAuth to get the token
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building2, Loader2 } from 'lucide-react';
+import { Building2, Loader2, PlusCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { toast } from '@/components/ui/use-toast'; // Using toast for user feedback
 
 export default function DashboardPage() {
-  const { selectedCompany, loading, companies } = useCompany();
+  const { user } = useAuth();
+  const { selectedCompany, loading, refreshCompanies } = useCompany();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newCompanyName, setNewCompanyName] = useState('');
+  const [isCreating, setIsCreating] = useState(false);
+
+  async function handleCreateCompany(event: React.FormEvent) {
+    event.preventDefault();
+    if (!newCompanyName.trim() || !user) return;
+
+    setIsCreating(true);
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch('/api/companies', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ name: newCompanyName.trim() }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Falha ao criar empresa.');
+      }
+      
+      toast({ 
+        title: "Sucesso!",
+        description: `A empresa "${newCompanyName.trim()}" foi criada.`
+      });
+
+      await refreshCompanies(); // Refresh the company list
+      setNewCompanyName('');
+      setIsDialogOpen(false);
+
+    } catch (error) {
+      console.error(error);
+      toast({ 
+        title: "Erro", 
+        description: error instanceof Error ? error.message : String(error),
+        variant: "destructive"
+      });
+    } finally {
+      setIsCreating(false);
+    }
+  }
 
   return (
     <div className="flex flex-col gap-8">
@@ -29,20 +81,57 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p>Bem-vindo ao painel da {selectedCompany.name}. Aqui você poderá gerenciar todas as informações fiscais.</p>
+             {/* TODO: Add more dashboard components here */}
           </CardContent>
         </Card>
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle>Nenhuma empresa encontrada</CardTitle>
+            <CardTitle>Bem-vindo ao Nixcon Fiscal!</CardTitle>
             <CardDescription>
-                Parece que você ainda não tem uma empresa. Crie uma para começar a usar o Nixcon Fiscal.
+                Parece que você ainda não tem uma empresa. Crie uma para começar.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button>
-                Criar Nova Empresa
-            </Button>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <PlusCircle className="mr-2 h-4 w-4"/>
+                  Criar Nova Empresa
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Criar Nova Empresa</DialogTitle>
+                  <DialogDescription>
+                    Preencha os dados para criar sua nova empresa. Clique em salvar quando terminar.
+                  </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleCreateCompany}>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="name" className="text-right">
+                        Nome
+                      </Label>
+                      <Input 
+                        id="name" 
+                        placeholder="Minha Empresa LTDA" 
+                        className="col-span-3" 
+                        value={newCompanyName}
+                        onChange={(e) => setNewCompanyName(e.target.value)}
+                        disabled={isCreating}
+                      />
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button type="submit" disabled={!newCompanyName.trim() || isCreating}>
+                      {isCreating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                      Salvar
+                    </Button>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
           </CardContent>
         </Card>
       )}

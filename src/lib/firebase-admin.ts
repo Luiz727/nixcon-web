@@ -1,24 +1,19 @@
-import { cert, getApps, initializeApp, App } from 'firebase-admin/app';
+'''
+// src/lib/firebase-admin.ts
+import admin from 'firebase-admin';
 
-let adminApp: App;
+// This is the service account JSON you provided earlier as an environment variable.
+const serviceAccount = JSON.parse(
+  process.env.NIXCON_FISCAL_SERVICE_ACCOUNT as string
+);
 
-export async function initAdmin() {
-  if (getApps().length > 0) {
-    adminApp = getApps()[0];
-    return adminApp;
-  }
-  
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT_KEY) {
-    throw new Error('FIREBASE_SERVICE_ACCOUNT_KEY environment variable is not set.');
-  }
-
-  const serviceAccount = JSON.parse(
-    process.env.FIREBASE_SERVICE_ACCOUNT_KEY as string
-  );
-
-  adminApp = initializeApp({
-    credential: cert(serviceAccount),
+// Initialize the app if it's not already initialized.
+if (!admin.apps.length) {
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
   });
-
-  return adminApp;
 }
+
+// Export the auth service to be used in our API routes.
+export const auth = admin.auth();
+'''

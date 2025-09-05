@@ -5,18 +5,23 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { Nfc, Loader2 } from 'lucide-react';
+import { Loader2, Nfc } from 'lucide-react';
 import Link from 'next/link';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase-client';
-import { useCompany } from '@/contexts/CompanyContext';
+import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 
 const formSchema = z.object({
-  email: z.string().email({ message: 'Por favor, insira um email válido.' }),
+  email: z.string().email({ message: 'Por favor, insira um email vÃ¡lido.' }),
   password: z.string().min(6, { message: 'A senha deve ter pelo menos 6 caracteres.' }),
 });
 
@@ -24,7 +29,7 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
-  const { refreshCompanies } = useCompany();
+  const supabase = createClientComponentClient();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -33,77 +38,89 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
-    if (!auth) {
+
+    if (mode === 'login') {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: values.email,
+        password: values.password,
+      });
+
+      if (error) {
         toast({
-            title: 'Erro de Configuração',
-            description: 'A autenticação do Firebase não foi inicializada corretamente.',
-            variant: 'destructive',
+          title: 'Erro de autenticaÃ§Ã£o',
+          description: error.message,
+          variant: 'destructive',
         });
         setLoading(false);
         return;
-    }
-    try {
-      const userCredential =
-        mode === 'login'
-          ? await signInWithEmailAndPassword(auth, values.email, values.password)
-          : await createUserWithEmailAndPassword(auth, values.email, values.password);
-
-      const idToken = await userCredential.user.getIdToken();
-
-      await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken }),
-      });
+      }
       
-      if (mode === 'signup') {
-         toast({
-            title: 'Conta criada com sucesso!',
-            description: 'Estamos preparando sua empresa. Isso pode levar um momento.',
-         });
-         // Give time for the cloud function to run
-         setTimeout(() => {
-            refreshCompanies().then(() => {
-                router.push('/dashboard');
-                router.refresh();
-            })
-         }, 3000); 
-      } else {
-         toast({
-            title: 'Login bem-sucedido!',
-            description: 'Redirecionando...',
-         });
-         await refreshCompanies();
-         router.push('/dashboard');
-         router.refresh();
+      toast({ title: 'Login bem-sucedido!', description: 'Redirecionando...' });
+      router.push('/dashboard');
+      router.refresh();
+
+    } else {
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+        email: values.email,
+        password: values.password,
+        options: {
+          emailRedirectTo: `${location.origin}/auth/callback`,
+        },
+      });
+
+      if (signUpError) {
+        setLoading(false);
+        toast({ 
+          title: "Erro ao cadastrar",
+          description: signUpError.message, 
+          variant: "destructive"
+        });
+        return;
       }
 
-    } catch (error: any) {
-      let message = 'Ocorreu um erro. Tente novamente.';
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
-        message = 'Email ou senha inválidos.';
-      } else if (error.code === 'auth/email-already-in-use') {
-        message = 'Este email já está em uso.';
+      // If sign up is successful, create the profile
+      if (signUpData.user) {
+        try {
+          const response = await fetch('/api/profiles', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ id: signUpData.user.id, email: signUpData.user.email }),
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Failed to create profile');
+          }
+
+          toast({ 
+            title: "Cadastro realizado!",
+            description: "Enviamos um link de confirmaÃ§Ã£o para o seu e-mail.",
+          });
+
+        } catch (profileError: any) {
+          toast({ 
+            title: "Erro ao criar perfil",
+            description: profileError.message,
+            variant: "destructive"
+          });
+        }
       }
-      toast({
-        title: 'Erro de autenticação',
-        description: message,
-        variant: 'destructive',
-      });
-      setLoading(false);
-    } 
-    // Do not set loading to false here for success cases, as page will redirect
+    }
+
+    setLoading(false);
   }
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-background p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-            <Nfc className="mx-auto h-12 w-12 text-primary" />
-            <h1 className="mt-4 text-3xl font-bold tracking-tight">Nixcon Fiscal</h1>
-            <p className="mt-2 text-muted-foreground">
-              {mode === 'login' ? 'Bem-vindo de volta! Faça login na sua conta.' : 'Crie uma conta para começar.'}
-            </p>
+          <Nfc className="mx-auto h-12 w-12 text-primary" />
+          <h1 className="mt-4 text-3xl font-bold tracking-tight">Nixcon Fiscal</h1>
+          <p className="mt-2 text-muted-foreground">
+            {mode === 'login' ? 'Bem-vindo de volta! FaÃ§a login na sua conta.' : 'Crie uma conta para comeÃ§ar.'}
+          </p>
         </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -127,7 +144,7 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
                 <FormItem>
                   <FormLabel>Senha</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
+                    <Input type="password" placeholder="â¢â¢â¢â¢â¢â¢â¢â¢" {...field} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -142,16 +159,16 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
         <div className="text-center text-sm text-muted-foreground">
           {mode === 'login' ? (
             <>
-              Não tem uma conta?{' '}
-              <Link href="/signup" className="font-medium text-primary hover:underline">
+              NÃ£o tem uma conta?{' '}
+              <Link href="/auth/signup" className="font-medium text-primary hover:underline">
                 Cadastre-se
               </Link>
             </>
           ) : (
             <>
-              Já tem uma conta?{' '}
+              JÃ¡ tem uma conta?{' '}
               <Link href="/login" className="font-medium text-primary hover:underline">
-                Faça login
+                FaÃ§a login
               </Link>
             </>
           )}
