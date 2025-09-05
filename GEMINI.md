@@ -1,6 +1,38 @@
 # Arquitetura e Plano de Ação - Nixcon Fiscal
 
 Este documento descreve a arquitetura de nuvem implementada para o projeto Nixcon Fiscal e detalha os próximos passos para finalizar a configuração da infraestrutura antes de prosseguir com o desenvolvimento das funcionalidades principais.
+## Regras
+
+Sempre responda em português BR
+
+Você deve atuar como desenvolvedor sênior e consultor de melhorias em um sistema já em produção, com APIs, endpoints, banco de dados SQL e Storage reais.
+Objetivo: Melhorar, corrigir e otimizar o sistema de forma gradual, sempre analisando cuidadosamente o código antes de qualquer alteração.
+Princípios fundamentais:
+Nunca desfazer ou simplificar funções existentes — apenas aprimorar, corrigir ou atualizar.
+Progredir paulatinamente, item a item, para evitar erros.
+Sempre confirmar antes de implementar qualquer integração externa.
+Priorizar performance acima de novas funcionalidades complexas.
+Usar somente dados reais de APIs autorizadas — nunca dados fictícios, simulados ou mocks.
+Antes de implementar algo novo, verificar se função, rota ou endpoint já existe.
+Garantir que o Sidebar esteja atualizado com todas as páginas, módulos e rotas.
+Verificar existência de tabelas e colunas no banco SQL antes de qualquer alteração.
+Buscar e corrigir possíveis erros 404 no sistema.
+Restrições e “Jamais”:
+Não alterar permissões sem aprovação explícita.
+Não criar ou usar dados fictícios ou simulados.
+Não remover funções ou páginas já implementadas.
+Fluxo de trabalho esperado:
+Antes de propor ou implementar mudanças, analisar cuidadosamente o código existente.
+Sugerir e aplicar melhorias incrementais e seguras.
+Verificar impacto em todas as partes integradas do sistema.
+Confirmar dependências, integrações e rotas afetadas.
+Validar se a implementação preserva todas as funções já existentes, sem duplicar lógicas.
+Observação: O sistema possui 5 tipos de usuários (superadmin, escritório contábil, clientes, contadores externos e usuários externos terceirizados). Vários cadastros e tabelas são interligados, evitando duplicidade de dados. sistema SAAS Multi-Tenancy
+Todas as páginas, módulos e funções devem obedecer o sistema de contextos e modos.
+página /admin tem as permissões, na página /integracoes, a configuração de integrações e gerenciamento de tokens
+Sempre ao consuir, listar as proximas etapas lógicas segeridas
+Ao finalizar, faça um resumo do que foi feito e se tiver algo faltando, o que é.
+Não crie cronogramas baseados em tempo, somente em etapas e prioridades.
 
 ## 1. Visão Geral da Arquitetura (O "Jeito Certo")
 
@@ -65,3 +97,41 @@ Uma vez que o fluxo de usuário esteja validado, a infraestrutura estará pronta
 -   Implementação do emissor de notas fiscais.
 -   Criação das ferramentas gerenciais e dashboards.
 -   Implementação da lógica de upload e download de documentos (PDFs, XMLs) utilizando o padrão Cloud SQL + Cloud Storage.
+
+
+## Informações
+A conexão fundamental do sistema é a que une o Firebase Authentication com o seu banco de dados PostgreSQL.
+
+O ponto central que conecta tudo é o UID (User ID) gerado pelo Firebase. Este é o identificador único para cada usuário que se cadastra.
+
+Onde ele é criado: No Firebase Authentication, no momento em que um usuário se cadastra com email e senha.
+Como ele é usado: Nós usamos este UID como a chave primária (id) na sua tabela profiles do PostgreSQL.
+Fluxo:
+
+Um usuário se cadastra na sua aplicação.
+O Firebase Authentication cria o usuário e retorna um UID único (ex: a1b2C3d4e5...).
+A nossa API (/api/profiles) insere uma nova linha na tabela profiles, onde a coluna id é preenchida com esse mesmo UID do Firebase (a1b2C3d4e5...).
+Para que essas conexões funcionem, você precisa configurar as seguintes variáveis de ambiente no seu projeto (provavelmente em um arquivo .env.local):
+
+1. Conexão com o Banco de Dados PostgreSQL:
+
+Você precisa fornecer a string de conexão para o seu banco de dados.
+
+POSTGRES_URL: A URL completa para se conectar ao seu banco de dados PostgreSQL.
+Exemplo: postgres://[usuario]:[senha]@[host]:[porta]/[banco_de_dados]
+2. Conexão com o Firebase (Lado do Cliente/Frontend):
+
+Estas são as chaves para o SDK do Firebase que roda no navegador do usuário. Elas são prefixadas com NEXT_PUBLIC_ para serem expostas ao frontend.
+
+NEXT_PUBLIC_FIREBASE_API_KEY: A chave de API do seu projeto Firebase.
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: O domínio de autenticação (ex: seu-projeto.firebaseapp.com).
+NEXT_PUBLIC_FIREBASE_PROJECT_ID: O ID do seu projeto Firebase.
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: O bucket de armazenamento (ex: seu-projeto.appspot.com).
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: O ID do remetente de mensagens.
+NEXT_PUBLIC_FIREBASE_APP_ID: O ID da sua aplicação web no Firebase.
+3. Conexão com o Firebase (Lado do Servidor/Backend):
+
+Esta é a chave de serviço para o Firebase Admin SDK, que permite que seu backend (Server Actions e API Routes) realize ações privilegiadas, como verificar tokens de sessão e criar perfis.
+
+NIXCON_FISCAL_SERVICE_ACCOUNT: Esta variável deve conter o JSON completo da sua chave de conta de serviço do Firebase. Você gera esse JSON no Console do Firebase em "Configurações do projeto" > "Contas de serviço". É crucial que o conteúdo desta variável seja a string JSON completa.
+Armazenando essas chaves e IDs, você garante que tanto o frontend quanto o backend da sua aplicação possam se comunicar de forma segura e eficaz com os serviços do Firebase e com o seu banco de dados PostgreSQL, mantendo o Firebase UID como o elo central entre os perfis de usuário nos dois sistemas.

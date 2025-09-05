@@ -1,4 +1,5 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+// src/lib/firebase-client.ts
+import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
@@ -11,24 +12,7 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-let app;
-if (!getApps().length) {
-  if (
-    !firebaseConfig.apiKey ||
-    !firebaseConfig.projectId ||
-    !firebaseConfig.appId
-  ) {
-    console.error(
-      'Firebase config is not set. Please make sure you have a .env.local file with the correct variables.'
-    );
-    app = null;
-  } else {
-    app = initializeApp(firebaseConfig);
-  }
-} else {
-  app = getApp();
-}
-
-const auth = app ? getAuth(app) : null;
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 export { app, auth };

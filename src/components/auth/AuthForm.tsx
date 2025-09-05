@@ -18,7 +18,12 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Loader2, Nfc } from 'lucide-react';
 import Link from 'next/link';
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
+import { auth } from '@/lib/firebase-client'; // Use Firebase client
+import { 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  sendEmailVerification 
+} from 'firebase/auth';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Por favor, insira um email vÃ¡lido.' }),
@@ -29,7 +34,6 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
-  const supabase = createClientComponentClient();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -40,72 +44,58 @@ export default function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
     setLoading(true);
 
     if (mode === 'login') {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: values.email,
-        password: values.password,
-      });
-
-      if (error) {
+      try {
+        await signInWithEmailAndPassword(auth, values.email, values.password);
+        toast({ title: 'Login bem-sucedido!', description: 'Redirecionando...' });
+        router.push('/dashboard');
+        router.refresh();
+      } catch (error: any) {
         toast({
           title: 'Erro de autenticaÃ§Ã£o',
-          description: error.message,
+          description: error.message, // Firebase provides descriptive error messages
           variant: 'destructive',
         });
-        setLoading(false);
-        return;
       }
-      
-      toast({ title: 'Login bem-sucedido!', description: 'Redirecionando...' });
-      router.push('/dashboard');
-      router.refresh();
+    } else { // signup mode
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+        const user = userCredential.user;
 
-    } else {
-      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
-        email: values.email,
-        password: values.password,
-        options: {
-          emailRedirectTo: `${location.origin}/auth/callback`,
-        },
-      });
+        // Send verification email
+        await sendEmailVerification(user);
 
-      if (signUpError) {
-        setLoading(false);
+        // Get the Firebase ID token
+        const token = await user.getIdToken();
+
+        // Call API route to create profile
+        const profileResponse = await fetch('/api/profiles', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({ email: user.email }), // Send necessary user info
+        });
+
+        if (!profileResponse.ok) {
+          const errorData = await profileResponse.json();
+          // This will show the error from our API route
+          throw new Error(errorData.error || 'Falha ao criar o perfil de usuÃ¡rio.');
+        }
+
+        toast({ 
+          title: "Cadastro realizado!",
+          description: "Enviamos um link de confirmaÃ§Ã£o para o seu e-mail.",
+        });
+        
+        router.push('/login'); // Redirect to login after signup
+
+      } catch (error: any) {
         toast({ 
           title: "Erro ao cadastrar",
-          description: signUpError.message, 
+          description: error.message,
           variant: "destructive"
         });
-        return;
-      }
-
-      // If sign up is successful, create the profile
-      if (signUpData.user) {
-        try {
-          const response = await fetch('/api/profiles', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ id: signUpData.user.id, email: signUpData.user.email }),
-          });
-
-          if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.error || 'Failed to create profile');
-          }
-
-          toast({ 
-            title: "Cadastro realizado!",
-            description: "Enviamos um link de confirmaÃ§Ã£o para o seu e-mail.",
-          });
-
-        } catch (profileError: any) {
-          toast({ 
-            title: "Erro ao criar perfil",
-            description: profileError.message,
-            variant: "destructive"
-          });
-        }
       }
     }
 

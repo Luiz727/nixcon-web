@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google'; // Import from next/font
 import './globals.css';
 import { AppProviders } from '@/app/AppProviders';
 import { Toaster } from '@/components/ui/toaster';
+
+// Load the Inter font with the latin subset
+const inter = Inter({ 
+  subsets: ['latin'],
+  variable: '--font-inter', // Optional: Define a CSS variable
+});
 
 export const metadata: Metadata = {
   title: 'Nixcon Fiscal',
@@ -15,15 +22,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body antialiased">
+      {/* The <head> links are no longer necessary and have been removed */}
+      <body className={`${inter.variable} font-sans antialiased`}> {/* Apply font via CSS variable */}
         <AppProviders>{children}</AppProviders>
         <Toaster />
       </body>

@@ -1,4 +1,5 @@
-import type {Config} from 'tailwindcss';
+import type { Config } from 'tailwindcss';
+import { fontFamily } from 'tailwindcss/defaultTheme';
 
 export default {
   darkMode: ['class'],
@@ -10,8 +11,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        // Set the sans-serif font family to use the --font-inter variable
+        // and fall back to the default sans-serif fonts.
+        sans: ['var(--font-inter)', ...fontFamily.sans],
         code: ['Source Code Pro', 'monospace'],
       },
       colors: {

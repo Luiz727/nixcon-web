@@ -1,8 +1,7 @@
 'use server';
 
-import { auth } from 'firebase-admin';
 import { cookies } from 'next/headers';
-import { initAdmin } from '@/lib/firebase-admin';
+import admin from '@/lib/firebase-admin';
 import { pool } from '@/lib/db';
 
 interface Company {
@@ -10,26 +9,24 @@ interface Company {
   name: string;
 }
 
+// This function runs on the server and is protected by Firebase Auth
 export async function getCompaniesForUser(): Promise<Company[]> {
   try {
-    await initAdmin();
-    const sessionCookie = cookies().get('session')?.value;
-    
-    if (!sessionCookie) {
-      console.log('No session cookie found');
-      return [];
-    }
+    // 1. Get the session cookie
+    const sessionCookie = cookies().get('session')?.value || '';
 
-    const decodedClaims = await auth().verifySessionCookie(sessionCookie, true);
+    // 2. Verify the session cookie with Firebase Admin
+    const decodedClaims = await admin.auth().verifySessionCookie(sessionCookie, true /** checkRevoked */);
     const firebaseUid = decodedClaims.uid;
 
+    // 3. Query the database for companies linked to the user's Firebase UID
     const client = await pool.connect();
     try {
       const res = await client.query(
         `SELECT c.id, c.name FROM companies c
          JOIN user_companies uc ON c.id = uc.company_id
          JOIN profiles p ON uc.profile_id = p.id
-         WHERE p.firebase_uid = $1
+         WHERE p.id = $1 -- The 'profiles.id' should match the Firebase UID
          ORDER BY c.name`,
         [firebaseUid]
       );
@@ -38,13 +35,8 @@ export async function getCompaniesForUser(): Promise<Company[]> {
       client.release();
     }
   } catch (error) {
-    // This can happen if the cookie is expired or invalid.
-    // The client-side will handle the redirect on next auth state change.
-    if (error instanceof Error && (error.message.includes('session cookie has been revoked') || error.message.includes('expired'))) {
-        console.log('Session cookie invalid, user needs to re-authenticate.');
-    } else {
-        console.error('Error fetching companies for user:', error);
-    }
+    // Session cookie is invalid or expired. Handled by the client.
+    console.log('Error fetching companies for user (session might be expired):', error);
     return [];
   }
 }
