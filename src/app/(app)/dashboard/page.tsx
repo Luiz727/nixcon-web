@@ -9,11 +9,12 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from '@/components/ui/use-toast'; // Using toast for user feedback
+import { useToast } from '@/hooks/use-toast'; // CORRECTED: Import useToast from the correct path
 
 export default function DashboardPage() {
   const { user } = useAuth();
   const { selectedCompany, loading, refreshCompanies } = useCompany();
+  const { toast } = useToast(); // CORRECTED: Get the toast function from the hook
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newCompanyName, setNewCompanyName] = useState('');
   const [isCreating, setIsCreating] = useState(false);
@@ -39,9 +40,11 @@ export default function DashboardPage() {
         throw new Error(errorData.error || 'Falha ao criar empresa.');
       }
       
+      const newCompany = await response.json();
+
       toast({ 
         title: "Sucesso!",
-        description: `A empresa "${newCompanyName.trim()}" foi criada.`
+        description: `A empresa "${newCompany.name}" foi criada.`
       });
 
       await refreshCompanies(); // Refresh the company list
