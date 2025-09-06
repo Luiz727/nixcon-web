@@ -1,6 +1,6 @@
 // src/app/api/profiles/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
-import admin from '@/lib/firebase-admin';
+import { getAdminAuth } from '@/lib/firebase-admin';
 import { pool } from '@/lib/db';
 
 export async function POST(request: NextRequest) {
@@ -15,16 +15,7 @@ export async function POST(request: NextRequest) {
     const idToken = authorization.split('Bearer ')[1];
     console.log('API Route /api/profiles: Token received, attempting verification.');
 
-    // Check if the admin app is initialized before trying to use it
-    if (!admin.apps.length) {
-        console.error('API Route /api/profiles: CRITICAL - Firebase Admin SDK is not initialized.');
-        return NextResponse.json(
-            { error: 'Server configuration error. Firebase Admin not available.' }, 
-            { status: 500 }
-        );
-    }
-
-    const decodedToken = await admin.auth().verifyIdToken(idToken);
+    const decodedToken = await getAdminAuth().verifyIdToken(idToken);
     console.log('API Route /api/profiles: Token verified successfully for UID:', decodedToken.uid);
     const { uid, email } = decodedToken;
 
@@ -40,8 +31,14 @@ export async function POST(request: NextRequest) {
 
     } catch (dbError: any) {
       console.error(`API Route /api/profiles: Database error for UID ${uid}:`, dbError);
-      if (dbError.code === '23505') {
-        return NextResponse.json({ error: 'Profile already exists.' }, { status: 409 });
+      // PostgreSQL error code for unique violation
+      if (dbError.code === '23505') { 
+        // This is not an error, it just means the profile is already there. 
+        // We can fetch the existing profile and return it.
+        console.log(`API Route /api/profiles: Profile for UID ${uid} already exists. Fetching it.`);
+        const fetchQuery = 'SELECT * FROM profiles WHERE id = $1';
+        const fetchResult = await client.query(fetchQuery, [uid]);
+        return NextResponse.json(fetchResult.rows[0], { status: 200 });
       }
       return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
     } finally {
@@ -53,6 +50,10 @@ export async function POST(request: NextRequest) {
       errorCode: error.code,
       errorMessage: error.message,
     });
+    // The new initializeFirebaseAdmin throws specific errors, let's forward them.
+    if (error.message.includes('Firebase Admin SDK')) {
+        return NextResponse.json({ error: 'Server configuration error.' }, { status: 500 });
+    }
     return NextResponse.json({ error: 'Authentication failed.' }, { status: 401 });
   }
 }
