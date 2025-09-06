@@ -8,6 +8,7 @@ runConfig:
 
 env:
   - variable: FIREBASE_WEBAPP_CONFIG
+    secret: FIREBASE_WEBAPP_CONFIG_JSON
     availability:
       - BUILD
       - RUNTIME
