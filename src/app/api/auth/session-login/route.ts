@@ -1,6 +1,6 @@
 // src/app/api/auth/session-login/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
-import admin from '@/lib/firebase-admin';
+import { getAdminAuth } from '@/lib/firebase-admin';
 
 export async function POST(request: NextRequest) {
   const reqBody = await request.json();
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
   try {
     // Create the session cookie. This will also verify the ID token.
-    const sessionCookie = await admin.auth().createSessionCookie(idToken, { expiresIn });
+    const sessionCookie = await getAdminAuth().createSessionCookie(idToken, { expiresIn });
 
     // Set cookie policy for session cookie.
     const options = {

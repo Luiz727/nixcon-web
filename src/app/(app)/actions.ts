@@ -1,7 +1,7 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import admin from '@/lib/firebase-admin';
+import { getAdminAuth } from '@/lib/firebase-admin';
 import { pool } from '@/lib/db';
 
 interface Company {
@@ -16,7 +16,7 @@ export async function getCompaniesForUser(): Promise<Company[]> {
     const sessionCookie = cookies().get('session')?.value || '';
 
     // 2. Verify the session cookie with Firebase Admin
-    const decodedClaims = await admin.auth().verifySessionCookie(sessionCookie, true /** checkRevoked */);
+    const decodedClaims = await getAdminAuth().verifySessionCookie(sessionCookie, true /** checkRevoked */);
     const firebaseUid = decodedClaims.uid;
 
     // 3. Query the database for companies linked to the user's Firebase UID
