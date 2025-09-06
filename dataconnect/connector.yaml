@@ -1,0 +1,3 @@
+connectorId: main
+connectorVersion: 1
+schema: schema/schema.gql

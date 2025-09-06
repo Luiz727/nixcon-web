@@ -1,0 +1,20 @@
+mutation SeedData @auth(level: USER) {
+  office_insertMany(data: [
+    {
+      address: "123 Main St",
+      cnpj: "11.222.333/0001-44",
+      createdAt: "2024-01-01T00:00:00Z",
+      email: "contact@example.com",
+      name: "Example Office",
+      phone: "555-1234"
+    },
+    {
+      address: "456 Elm St",
+      cnpj: "55.666.777/0001-88",
+      createdAt: "2024-02-15T00:00:00Z",
+      email: "info@sample.com",
+      name: "Sample Office",
+      phone: "555-5678"
+    }
+  ])
+}

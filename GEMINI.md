@@ -98,6 +98,20 @@ Uma vez que o fluxo de usuário esteja validado, a infraestrutura estará pronta
 -   Criação das ferramentas gerenciais e dashboards.
 -   Implementação da lógica de upload e download de documentos (PDFs, XMLs) utilizando o padrão Cloud SQL + Cloud Storage.
 
+## 4.1. Arquitetura de Acesso a Dados (Híbrida)
+
+Para otimizar a agilidade do desenvolvimento e a performance, o projeto adotará uma arquitetura de acesso a dados híbrida.
+
+-   **Firebase Data Connect (Abordagem Principal para Leitura):**
+    -   **Uso:** Será a ferramenta primária para todas as operações de **leitura de dados** (queries). O SDK gerado com tipagem automática para o frontend agilizará o desenvolvimento de novas visualizações, dashboards e componentes que consomem dados.
+    -   **Segurança:** A segurança será gerenciada de forma declarativa e rigorosa através das diretivas `@auth` no arquivo `dataconnect/schema/schema.gql`. **Nenhuma entidade será exposta sem uma regra de autorização explícita que valide a posse dos dados pelo usuário autenticado (nível de linha).**
+
+-   **Conexões Diretas (Server Actions & API Routes):**
+    -   **Uso:** Serão mantidas para operações **críticas, de escrita/modificação de dados** e para qualquer lógica de negócio complexa que não se encaixe no modelo declarativo do Data Connect.
+    -   **Exemplos:** Criação e atualização de perfis, emissão de documentos fiscais, processos de integração com APIs de terceiros, e qualquer operação que exija validações e fluxos de múltiplos passos no backend.
+
+-   **Princípio:** Essa abordagem combina a velocidade de desenvolvimento do Data Connect para a maioria das necessidades de leitura com a robustez e o controle granular das Server Actions e APIs para operações sensíveis, alinhando-se aos nossos princípios de progredir de forma segura e priorizar a performance.
+
 
 ## Informações
 A conexão fundamental do sistema é a que une o Firebase Authentication com o seu banco de dados PostgreSQL.
@@ -109,7 +123,7 @@ Como ele é usado: Nós usamos este UID como a chave primária (id) na sua tabel
 Fluxo:
 
 1. Um usuário se cadastra na sua aplicação.
-2. O Firebase Authentication cria o usuário e retorna um UID único (ex: a1b2C3d4e5...).
+2. O Firebase Authentication cria o usuário e retorna um UID único (ex: a1b2C3d4e5...).\
 3. A nossa API (/api/profiles) insere uma nova linha na tabela profiles, onde a coluna id é preenchida com esse mesmo UID do Firebase (a1b2C3d4e5...).
 
 Para que essas conexões funcionem, você precisa configurar as seguintes variáveis de ambiente no seu projeto (provavelmente em um arquivo .env.local):
@@ -151,7 +165,7 @@ Nesta sessão, foram diagnosticados e corrigidos uma série de erros de build e 
 3.  **Erro de Runtime (TypeError):** Ocorria um erro de `TypeError` ao tentar buscar a lista de empresas.
 4.  **Erro de Runtime (Server Action):** Logs do servidor mostravam o erro `Failed to find Server Action`.
 5.  **Problema de Fonte:** Caracteres acentuados e especiais não eram renderizados corretamente.
-6.  **Erro de Permissão (Crítico):** Falhas de deploy recorrentes com o erro `Permission 'secretmanager.versions.get' denied`, impedindo o acesso a variáveis de ambiente de segredos durante o build.
+6.  **Erro de Permissão (Crítico):** Falhas de deploy recorrentes com o erro `Permission \'secretmanager.versions.get\' denied`, impedindo o acesso a variáveis de ambiente de segredos durante o build.
 
 ### Correções Aplicadas:
 
@@ -167,11 +181,11 @@ Para resolver os problemas acima, as seguintes ações foram tomadas e consolida
 
 3.  **Correção da Fonte:**
     -   **Onde:** `src/app/layout.tsx`.
-    -   **O quê:** O subconjunto de caracteres `'latin-ext'` foi adicionado à configuração da fonte `Inter` para garantir a renderização de toda a acentuação da língua portuguesa.
+    -   **O quê:** O subconjunto de caracteres `\'latin-ext\'` foi adicionado à configuração da fonte `Inter` para garantir a renderização de toda a acentuação da língua portuguesa.
 
 4.  **Correção Definitiva de Permissão (Firebase CLI):**
     -   **Onde:** Firebase CLI, Google IAM.
-    -   **Problema:** O processo de build do App Hosting falhava com o erro `Permission 'secretmanager.versions.get' denied`, mesmo após tentativas manuais de conceder permissão a várias contas de serviço.
+    -   **Problema:** O processo de build do App Hosting falhava com o erro `Permission \'secretmanager.versions.get\' denied`, mesmo após tentativas manuais de conceder permissão a várias contas de serviço.
     -   **Causa Raiz:** O ambiente de build do Firebase App Hosting utiliza uma identidade de serviço gerenciada que não é óbvia. Tentar adivinhar a conta e aplicar permissões manualmente (via `gcloud` ou Console) se mostrou ineficaz.
     -   **Solução (O Jeito Certo):** Utilizar o comando oficial do Firebase CLI, que abstrai essa complexidade e foi criado para este propósito.
         1.  **Descoberta do Backend:** O nome do backend era desconhecido. Foi executado o comando `firebase apphosting:backends:list` para identificar o nome correto, que se revelou ser `studio`.

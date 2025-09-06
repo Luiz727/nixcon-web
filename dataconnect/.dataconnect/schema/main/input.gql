@@ -1,21 +1,39 @@
 """
-✨ `Movie_KeyOutput` returns the primary key fields of table type `Movie`.
+✨ `ClientCompany_KeyOutput` returns the primary key fields of table type `ClientCompany`.
 
-It has the same format as `Movie_Key`, but is only used as mutation return value.
+It has the same format as `ClientCompany_Key`, but is only used as mutation return value.
 """
-scalar Movie_KeyOutput
+scalar ClientCompany_KeyOutput
 """
-✨ `MovieMetadata_KeyOutput` returns the primary key fields of table type `MovieMetadata`.
+✨ `Document_KeyOutput` returns the primary key fields of table type `Document`.
 
-It has the same format as `MovieMetadata_Key`, but is only used as mutation return value.
+It has the same format as `Document_Key`, but is only used as mutation return value.
 """
-scalar MovieMetadata_KeyOutput
+scalar Document_KeyOutput
 """
-✨ `Review_KeyOutput` returns the primary key fields of table type `Review`.
+✨ `Invoice_KeyOutput` returns the primary key fields of table type `Invoice`.
 
-It has the same format as `Review_Key`, but is only used as mutation return value.
+It has the same format as `Invoice_Key`, but is only used as mutation return value.
 """
-scalar Review_KeyOutput
+scalar Invoice_KeyOutput
+"""
+✨ `Office_KeyOutput` returns the primary key fields of table type `Office`.
+
+It has the same format as `Office_Key`, but is only used as mutation return value.
+"""
+scalar Office_KeyOutput
+"""
+✨ `ProductService_KeyOutput` returns the primary key fields of table type `ProductService`.
+
+It has the same format as `ProductService_Key`, but is only used as mutation return value.
+"""
+scalar ProductService_KeyOutput
+"""
+✨ `Task_KeyOutput` returns the primary key fields of table type `Task`.
+
+It has the same format as `Task_Key`, but is only used as mutation return value.
+"""
+scalar Task_KeyOutput
 """
 ✨ `User_KeyOutput` returns the primary key fields of table type `User`.
 
@@ -23,327 +41,2227 @@ It has the same format as `User_Key`, but is only used as mutation return value.
 """
 scalar User_KeyOutput
 """
-✨ Generated data input type for table 'Movie'. It includes all necessary fields for creating or upserting rows into table.
+✨ Generated data input type for table 'ClientCompany'. It includes all necessary fields for creating or upserting rows into table.
 """
-input Movie_Data {
+input ClientCompany_Data {
   """
-  ✨ Generated from Field `Movie`.`id` of type `UUID!`
+  ✨ Generated from Field `ClientCompany`.`id` of type `UUID!`
   """
   id: UUID
   """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Movie`.`id` of type `UUID!`)
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ClientCompany`.`id` of type `UUID!`)
   """
   id_expr: UUID_Expr
   """
-  ✨ Generated from Field `Movie`.`genre` of type `String`
+  ✨ Generated from Field `ClientCompany`.`officeId` of type `UUID!`
   """
-  genre: String
+  officeId: UUID
   """
-  ✨ `_expr` server value variant of `genre` (✨ Generated from Field `Movie`.`genre` of type `String`)
+  ✨ `_expr` server value variant of `officeId` (✨ Generated from Field `ClientCompany`.`officeId` of type `UUID!`)
   """
-  genre_expr: String_Expr
+  officeId_expr: UUID_Expr
   """
-  ✨ Generated from Field `Movie`.`imageUrl` of type `String!`
+  ✨ Generated from Field `ClientCompany`.`office` of type `Office!`
   """
-  imageUrl: String
+  office: Office_Key
   """
-  ✨ `_expr` server value variant of `imageUrl` (✨ Generated from Field `Movie`.`imageUrl` of type `String!`)
+  ✨ Generated from Field `ClientCompany`.`address` of type `String!`
   """
-  imageUrl_expr: String_Expr
+  address: String
   """
-  ✨ Generated from Field `Movie`.`title` of type `String!`
+  ✨ `_expr` server value variant of `address` (✨ Generated from Field `ClientCompany`.`address` of type `String!`)
+  """
+  address_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`cnpj` of type `String!`
+  """
+  cnpj: String
+  """
+  ✨ `_expr` server value variant of `cnpj` (✨ Generated from Field `ClientCompany`.`cnpj` of type `String!`)
+  """
+  cnpj_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`contactPerson` of type `String`
+  """
+  contactPerson: String
+  """
+  ✨ `_expr` server value variant of `contactPerson` (✨ Generated from Field `ClientCompany`.`contactPerson` of type `String`)
+  """
+  contactPerson_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `ClientCompany`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `ClientCompany`.`email` of type `String!`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`industry` of type `String`
+  """
+  industry: String
+  """
+  ✨ `_expr` server value variant of `industry` (✨ Generated from Field `ClientCompany`.`industry` of type `String`)
+  """
+  industry_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `ClientCompany`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `ClientCompany`.`phone` of type `String!`
+  """
+  phone: String
+  """
+  ✨ `_expr` server value variant of `phone` (✨ Generated from Field `ClientCompany`.`phone` of type `String!`)
+  """
+  phone_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'ClientCompany'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ClientCompany_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [ClientCompany_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: ClientCompany_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [ClientCompany_Filter!]
+  """
+  ✨ Generated from Field `ClientCompany`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`officeId` of type `UUID!`
+  """
+  officeId: UUID_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`office` of type `Office!`
+  """
+  office: Office_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`address` of type `String!`
+  """
+  address: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`cnpj` of type `String!`
+  """
+  cnpj: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`contactPerson` of type `String`
+  """
+  contactPerson: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`email` of type `String!`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`industry` of type `String`
+  """
+  industry: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`phone` of type `String!`
+  """
+  phone: String_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`documents_on_clientCompany` of type `[Document!]!`
+  """
+  documents_on_clientCompany: Document_ListFilter
+  """
+  ✨ Generated from Field `ClientCompany`.`invoices_on_clientCompany` of type `[Invoice!]!`
+  """
+  invoices_on_clientCompany: Invoice_ListFilter
+  """
+  ✨ Generated from Field `ClientCompany`.`productServices_on_clientCompany` of type `[ProductService!]!`
+  """
+  productServices_on_clientCompany: ProductService_ListFilter
+  """
+  ✨ Generated from Field `ClientCompany`.`tasks_on_clientCompany` of type `[Task!]!`
+  """
+  tasks_on_clientCompany: Task_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'ClientCompany'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input ClientCompany_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [ClientCompany_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: ClientCompany_Filter
+}
+"""
+✨ Generated having input type for table 'ClientCompany'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ClientCompany_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [ClientCompany_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: ClientCompany_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [ClientCompany_Having!]
+  """
+  ✨ Generated from Field `ClientCompany`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`address_count` of type `Int!`
+  """
+  address_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`cnpj_count` of type `Int!`
+  """
+  cnpj_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`contactPerson_count` of type `Int!`
+  """
+  contactPerson_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`industry_count` of type `Int!`
+  """
+  industry_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`officeId_count` of type `Int!`
+  """
+  officeId_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`phone_count` of type `Int!`
+  """
+  phone_count: Int_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'ClientCompany'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input ClientCompany_Key {
+  """
+  ✨ Generated from Field `ClientCompany`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ClientCompany`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'ClientCompany'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input ClientCompany_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: ClientCompany_Filter
+}
+"""
+✨ Generated order input type for table 'ClientCompany'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input ClientCompany_Order {
+  """
+  ✨ Generated from Field `ClientCompany`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`officeId` of type `UUID!`
+  """
+  officeId: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`office` of type `Office!`
+  """
+  office: Office_Order
+  """
+  ✨ Generated from Field `ClientCompany`.`address` of type `String!`
+  """
+  address: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`cnpj` of type `String!`
+  """
+  cnpj: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`contactPerson` of type `String`
+  """
+  contactPerson: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`industry` of type `String`
+  """
+  industry: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`phone` of type `String!`
+  """
+  phone: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`address_count` of type `Int!`
+  """
+  address_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`cnpj_count` of type `Int!`
+  """
+  cnpj_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`contactPerson_count` of type `Int!`
+  """
+  contactPerson_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`industry_count` of type `Int!`
+  """
+  industry_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`officeId_count` of type `Int!`
+  """
+  officeId_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`phone_count` of type `Int!`
+  """
+  phone_count: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `ClientCompany`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Document'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Document_Data {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Document`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Document`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID
+  """
+  ✨ `_expr` server value variant of `clientCompanyId` (✨ Generated from Field `Document`.`clientCompanyId` of type `UUID!`)
+  """
+  clientCompanyId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Document`.`uploaderUserId` of type `UUID!`
+  """
+  uploaderUserId: UUID
+  """
+  ✨ `_expr` server value variant of `uploaderUserId` (✨ Generated from Field `Document`.`uploaderUserId` of type `UUID!`)
+  """
+  uploaderUserId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Document`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Key
+  """
+  ✨ Generated from Field `Document`.`uploaderUser` of type `User!`
+  """
+  uploaderUser: User_Key
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `Document`.`description` of type `String`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`documentType` of type `String!`
+  """
+  documentType: String
+  """
+  ✨ `_expr` server value variant of `documentType` (✨ Generated from Field `Document`.`documentType` of type `String!`)
+  """
+  documentType_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`fileName` of type `String!`
+  """
+  fileName: String
+  """
+  ✨ `_expr` server value variant of `fileName` (✨ Generated from Field `Document`.`fileName` of type `String!`)
+  """
+  fileName_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`fileUrl` of type `String!`
+  """
+  fileUrl: String
+  """
+  ✨ `_expr` server value variant of `fileUrl` (✨ Generated from Field `Document`.`fileUrl` of type `String!`)
+  """
+  fileUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`tags` of type `[String]`
+  """
+  tags: [String!]
+  """
+  ✨ `_update` server value variant of `tags` (✨ Generated from Field `Document`.`tags` of type `[String]`)
+  """
+  tags_update: [String_ListUpdate!]
+  """
+  ✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`
+  """
+  uploadedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `uploadedAt` (✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`)
+  """
+  uploadedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `uploadedAt` (✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`)
+  """
+  uploadedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `uploadedAt` (✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`)
+  """
+  uploadedAt_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'Document'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Document_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Document_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Document_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Document_Filter!]
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Document`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID_Filter
+  """
+  ✨ Generated from Field `Document`.`uploaderUserId` of type `UUID!`
+  """
+  uploaderUserId: UUID_Filter
+  """
+  ✨ Generated from Field `Document`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Filter
+  """
+  ✨ Generated from Field `Document`.`uploaderUser` of type `User!`
+  """
+  uploaderUser: User_Filter
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `Document`.`documentType` of type `String!`
+  """
+  documentType: String_Filter
+  """
+  ✨ Generated from Field `Document`.`fileName` of type `String!`
+  """
+  fileName: String_Filter
+  """
+  ✨ Generated from Field `Document`.`fileUrl` of type `String!`
+  """
+  fileUrl: String_Filter
+  """
+  ✨ Generated from Field `Document`.`tags` of type `[String]`
+  """
+  tags: String_ListFilter
+  """
+  ✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`
+  """
+  uploadedAt: Timestamp_Filter
+}
+"""
+✨ Generated first-row input type for table 'Document'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Document_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Document_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Document_Filter
+}
+"""
+✨ Generated having input type for table 'Document'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Document_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Document_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Document_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Document_Having!]
+  """
+  ✨ Generated from Field `Document`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`documentType_count` of type `Int!`
+  """
+  documentType_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`fileName_count` of type `Int!`
+  """
+  fileName_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`fileUrl_count` of type `Int!`
+  """
+  fileUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_count` of type `Int!`
+  """
+  uploadedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`uploaderUserId_count` of type `Int!`
+  """
+  uploaderUserId_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_min` of type `Timestamp`
+  """
+  uploadedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_max` of type `Timestamp`
+  """
+  uploadedAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Document'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Document_Key {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Document`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Document'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Document_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Document_Filter
+}
+"""
+✨ Generated order input type for table 'Document'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Document_Order {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploaderUserId` of type `UUID!`
+  """
+  uploaderUserId: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Order
+  """
+  ✨ Generated from Field `Document`.`uploaderUser` of type `User!`
+  """
+  uploaderUser: User_Order
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`documentType` of type `String!`
+  """
+  documentType: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`fileName` of type `String!`
+  """
+  fileName: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`fileUrl` of type `String!`
+  """
+  fileUrl: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploadedAt` of type `Timestamp!`
+  """
+  uploadedAt: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`documentType_count` of type `Int!`
+  """
+  documentType_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`fileName_count` of type `Int!`
+  """
+  fileName_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`fileUrl_count` of type `Int!`
+  """
+  fileUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_count` of type `Int!`
+  """
+  uploadedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploaderUserId_count` of type `Int!`
+  """
+  uploaderUserId_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_min` of type `Timestamp`
+  """
+  uploadedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploadedAt_max` of type `Timestamp`
+  """
+  uploadedAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Invoice'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Invoice_Data {
+  """
+  ✨ Generated from Field `Invoice`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Invoice`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Invoice`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID
+  """
+  ✨ `_expr` server value variant of `clientCompanyId` (✨ Generated from Field `Invoice`.`clientCompanyId` of type `UUID!`)
+  """
+  clientCompanyId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Invoice`.`issuerUserId` of type `UUID!`
+  """
+  issuerUserId: UUID
+  """
+  ✨ `_expr` server value variant of `issuerUserId` (✨ Generated from Field `Invoice`.`issuerUserId` of type `UUID!`)
+  """
+  issuerUserId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Invoice`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Key
+  """
+  ✨ Generated from Field `Invoice`.`issuerUser` of type `User!`
+  """
+  issuerUser: User_Key
+  """
+  ✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Invoice`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `Invoice`.`description` of type `String`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`invoiceNumber` of type `String!`
+  """
+  invoiceNumber: String
+  """
+  ✨ `_expr` server value variant of `invoiceNumber` (✨ Generated from Field `Invoice`.`invoiceNumber` of type `String!`)
+  """
+  invoiceNumber_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`invoiceType` of type `String!`
+  """
+  invoiceType: String
+  """
+  ✨ `_expr` server value variant of `invoiceType` (✨ Generated from Field `Invoice`.`invoiceType` of type `String!`)
+  """
+  invoiceType_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`issueDate` of type `Date!`
+  """
+  issueDate: Date
+  """
+  ✨ `_date` server value variant of `issueDate` (✨ Generated from Field `Invoice`.`issueDate` of type `Date!`)
+  """
+  issueDate_date: Date_Relative
+  """
+  ✨ `_expr` server value variant of `issueDate` (✨ Generated from Field `Invoice`.`issueDate` of type `Date!`)
+  """
+  issueDate_expr: Date_Expr
+  """
+  ✨ `_update` server value variant of `issueDate` (✨ Generated from Field `Invoice`.`issueDate` of type `Date!`)
+  """
+  issueDate_update: [Date_Update!]
+  """
+  ✨ Generated from Field `Invoice`.`pdfUrl` of type `String`
+  """
+  pdfUrl: String
+  """
+  ✨ `_expr` server value variant of `pdfUrl` (✨ Generated from Field `Invoice`.`pdfUrl` of type `String`)
+  """
+  pdfUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`recipientCnpjCpf` of type `String`
+  """
+  recipientCnpjCpf: String
+  """
+  ✨ `_expr` server value variant of `recipientCnpjCpf` (✨ Generated from Field `Invoice`.`recipientCnpjCpf` of type `String`)
+  """
+  recipientCnpjCpf_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`recipientName` of type `String`
+  """
+  recipientName: String
+  """
+  ✨ `_expr` server value variant of `recipientName` (✨ Generated from Field `Invoice`.`recipientName` of type `String`)
+  """
+  recipientName_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`status` of type `String!`
+  """
+  status: String
+  """
+  ✨ `_expr` server value variant of `status` (✨ Generated from Field `Invoice`.`status` of type `String!`)
+  """
+  status_expr: String_Expr
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount` of type `Float!`
+  """
+  totalAmount: Float
+  """
+  ✨ `_expr` server value variant of `totalAmount` (✨ Generated from Field `Invoice`.`totalAmount` of type `Float!`)
+  """
+  totalAmount_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `totalAmount` (✨ Generated from Field `Invoice`.`totalAmount` of type `Float!`)
+  """
+  totalAmount_update: [Float_Update!]
+  """
+  ✨ Generated from Field `Invoice`.`xmlUrl` of type `String`
+  """
+  xmlUrl: String
+  """
+  ✨ `_expr` server value variant of `xmlUrl` (✨ Generated from Field `Invoice`.`xmlUrl` of type `String`)
+  """
+  xmlUrl_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'Invoice'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Invoice_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Invoice_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Invoice_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Invoice_Filter!]
+  """
+  ✨ Generated from Field `Invoice`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Invoice`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issuerUserId` of type `UUID!`
+  """
+  issuerUserId: UUID_Filter
+  """
+  ✨ Generated from Field `Invoice`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issuerUser` of type `User!`
+  """
+  issuerUser: User_Filter
+  """
+  ✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Invoice`.`description` of type `String`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`invoiceNumber` of type `String!`
+  """
+  invoiceNumber: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`invoiceType` of type `String!`
+  """
+  invoiceType: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issueDate` of type `Date!`
+  """
+  issueDate: Date_Filter
+  """
+  ✨ Generated from Field `Invoice`.`pdfUrl` of type `String`
+  """
+  pdfUrl: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`recipientCnpjCpf` of type `String`
+  """
+  recipientCnpjCpf: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`recipientName` of type `String`
+  """
+  recipientName: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`status` of type `String!`
+  """
+  status: String_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount` of type `Float!`
+  """
+  totalAmount: Float_Filter
+  """
+  ✨ Generated from Field `Invoice`.`xmlUrl` of type `String`
+  """
+  xmlUrl: String_Filter
+}
+"""
+✨ Generated first-row input type for table 'Invoice'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Invoice_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Invoice_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Invoice_Filter
+}
+"""
+✨ Generated having input type for table 'Invoice'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Invoice_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Invoice_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Invoice_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Invoice_Having!]
+  """
+  ✨ Generated from Field `Invoice`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`invoiceNumber_count` of type `Int!`
+  """
+  invoiceNumber_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`invoiceType_count` of type `Int!`
+  """
+  invoiceType_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_count` of type `Int!`
+  """
+  issueDate_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issuerUserId_count` of type `Int!`
+  """
+  issuerUserId_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`pdfUrl_count` of type `Int!`
+  """
+  pdfUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`recipientCnpjCpf_count` of type `Int!`
+  """
+  recipientCnpjCpf_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`recipientName_count` of type `Int!`
+  """
+  recipientName_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`status_count` of type `Int!`
+  """
+  status_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_count` of type `Int!`
+  """
+  totalAmount_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`xmlUrl_count` of type `Int!`
+  """
+  xmlUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_sum` of type `Float`
+  """
+  totalAmount_sum: Float_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_avg` of type `Float`
+  """
+  totalAmount_avg: Float_Filter
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_min` of type `Date`
+  """
+  issueDate_min: Date_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_min` of type `Float`
+  """
+  totalAmount_min: Float_Filter
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_max` of type `Date`
+  """
+  issueDate_max: Date_Filter
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_max` of type `Float`
+  """
+  totalAmount_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'Invoice'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Invoice_Key {
+  """
+  ✨ Generated from Field `Invoice`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Invoice`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Invoice'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Invoice_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Invoice_Filter
+}
+"""
+✨ Generated order input type for table 'Invoice'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Invoice_Order {
+  """
+  ✨ Generated from Field `Invoice`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issuerUserId` of type `UUID!`
+  """
+  issuerUserId: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Order
+  """
+  ✨ Generated from Field `Invoice`.`issuerUser` of type `User!`
+  """
+  issuerUser: User_Order
+  """
+  ✨ Generated from Field `Invoice`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`description` of type `String`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`invoiceNumber` of type `String!`
+  """
+  invoiceNumber: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`invoiceType` of type `String!`
+  """
+  invoiceType: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issueDate` of type `Date!`
+  """
+  issueDate: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`pdfUrl` of type `String`
+  """
+  pdfUrl: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`recipientCnpjCpf` of type `String`
+  """
+  recipientCnpjCpf: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`recipientName` of type `String`
+  """
+  recipientName: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`status` of type `String!`
+  """
+  status: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount` of type `Float!`
+  """
+  totalAmount: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`xmlUrl` of type `String`
+  """
+  xmlUrl: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`invoiceNumber_count` of type `Int!`
+  """
+  invoiceNumber_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`invoiceType_count` of type `Int!`
+  """
+  invoiceType_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_count` of type `Int!`
+  """
+  issueDate_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issuerUserId_count` of type `Int!`
+  """
+  issuerUserId_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`pdfUrl_count` of type `Int!`
+  """
+  pdfUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`recipientCnpjCpf_count` of type `Int!`
+  """
+  recipientCnpjCpf_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`recipientName_count` of type `Int!`
+  """
+  recipientName_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`status_count` of type `Int!`
+  """
+  status_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_count` of type `Int!`
+  """
+  totalAmount_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`xmlUrl_count` of type `Int!`
+  """
+  xmlUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_sum` of type `Float`
+  """
+  totalAmount_sum: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_avg` of type `Float`
+  """
+  totalAmount_avg: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_min` of type `Date`
+  """
+  issueDate_min: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_min` of type `Float`
+  """
+  totalAmount_min: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`issueDate_max` of type `Date`
+  """
+  issueDate_max: OrderDirection
+  """
+  ✨ Generated from Field `Invoice`.`totalAmount_max` of type `Float`
+  """
+  totalAmount_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Office'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Office_Data {
+  """
+  ✨ Generated from Field `Office`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Office`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Office`.`address` of type `String!`
+  """
+  address: String
+  """
+  ✨ `_expr` server value variant of `address` (✨ Generated from Field `Office`.`address` of type `String!`)
+  """
+  address_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`cnpj` of type `String!`
+  """
+  cnpj: String
+  """
+  ✨ `_expr` server value variant of `cnpj` (✨ Generated from Field `Office`.`cnpj` of type `String!`)
+  """
+  cnpj_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Office`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `Office`.`email` of type `String!`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`logoUrl` of type `String`
+  """
+  logoUrl: String
+  """
+  ✨ `_expr` server value variant of `logoUrl` (✨ Generated from Field `Office`.`logoUrl` of type `String`)
+  """
+  logoUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `Office`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`phone` of type `String!`
+  """
+  phone: String
+  """
+  ✨ `_expr` server value variant of `phone` (✨ Generated from Field `Office`.`phone` of type `String!`)
+  """
+  phone_expr: String_Expr
+  """
+  ✨ Generated from Field `Office`.`website` of type `String`
+  """
+  website: String
+  """
+  ✨ `_expr` server value variant of `website` (✨ Generated from Field `Office`.`website` of type `String`)
+  """
+  website_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'Office'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Office_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Office_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Office_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Office_Filter!]
+  """
+  ✨ Generated from Field `Office`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Office`.`address` of type `String!`
+  """
+  address: String_Filter
+  """
+  ✨ Generated from Field `Office`.`cnpj` of type `String!`
+  """
+  cnpj: String_Filter
+  """
+  ✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Office`.`email` of type `String!`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `Office`.`logoUrl` of type `String`
+  """
+  logoUrl: String_Filter
+  """
+  ✨ Generated from Field `Office`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `Office`.`phone` of type `String!`
+  """
+  phone: String_Filter
+  """
+  ✨ Generated from Field `Office`.`website` of type `String`
+  """
+  website: String_Filter
+  """
+  ✨ Generated from Field `Office`.`clientCompanies_on_office` of type `[ClientCompany!]!`
+  """
+  clientCompanies_on_office: ClientCompany_ListFilter
+  """
+  ✨ Generated from Field `Office`.`tasks_on_office` of type `[Task!]!`
+  """
+  tasks_on_office: Task_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Office'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Office_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Office_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Office_Filter
+}
+"""
+✨ Generated having input type for table 'Office'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Office_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Office_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Office_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Office_Having!]
+  """
+  ✨ Generated from Field `Office`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`address_count` of type `Int!`
+  """
+  address_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`cnpj_count` of type `Int!`
+  """
+  cnpj_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`logoUrl_count` of type `Int!`
+  """
+  logoUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`phone_count` of type `Int!`
+  """
+  phone_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`website_count` of type `Int!`
+  """
+  website_count: Int_Filter
+  """
+  ✨ Generated from Field `Office`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Office`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Office'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Office_Key {
+  """
+  ✨ Generated from Field `Office`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Office`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Office'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Office_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Office_Filter
+}
+"""
+✨ Generated order input type for table 'Office'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Office_Order {
+  """
+  ✨ Generated from Field `Office`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`address` of type `String!`
+  """
+  address: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`cnpj` of type `String!`
+  """
+  cnpj: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`logoUrl` of type `String`
+  """
+  logoUrl: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`phone` of type `String!`
+  """
+  phone: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`website` of type `String`
+  """
+  website: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`address_count` of type `Int!`
+  """
+  address_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`cnpj_count` of type `Int!`
+  """
+  cnpj_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`logoUrl_count` of type `Int!`
+  """
+  logoUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`phone_count` of type `Int!`
+  """
+  phone_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`website_count` of type `Int!`
+  """
+  website_count: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Office`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'ProductService'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input ProductService_Data {
+  """
+  ✨ Generated from Field `ProductService`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ProductService`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `ProductService`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID
+  """
+  ✨ `_expr` server value variant of `clientCompanyId` (✨ Generated from Field `ProductService`.`clientCompanyId` of type `UUID!`)
+  """
+  clientCompanyId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `ProductService`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Key
+  """
+  ✨ Generated from Field `ProductService`.`cnaeCode` of type `String`
+  """
+  cnaeCode: String
+  """
+  ✨ `_expr` server value variant of `cnaeCode` (✨ Generated from Field `ProductService`.`cnaeCode` of type `String`)
+  """
+  cnaeCode_expr: String_Expr
+  """
+  ✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `ProductService`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `ProductService`.`description` of type `String`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `ProductService`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `ProductService`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `ProductService`.`ncmCode` of type `String`
+  """
+  ncmCode: String
+  """
+  ✨ `_expr` server value variant of `ncmCode` (✨ Generated from Field `ProductService`.`ncmCode` of type `String`)
+  """
+  ncmCode_expr: String_Expr
+  """
+  ✨ Generated from Field `ProductService`.`type` of type `String!`
+  """
+  type: String
+  """
+  ✨ `_expr` server value variant of `type` (✨ Generated from Field `ProductService`.`type` of type `String!`)
+  """
+  type_expr: String_Expr
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice` of type `Float!`
+  """
+  unitPrice: Float
+  """
+  ✨ `_expr` server value variant of `unitPrice` (✨ Generated from Field `ProductService`.`unitPrice` of type `Float!`)
+  """
+  unitPrice_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `unitPrice` (✨ Generated from Field `ProductService`.`unitPrice` of type `Float!`)
+  """
+  unitPrice_update: [Float_Update!]
+}
+"""
+✨ Generated filter input type for table 'ProductService'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ProductService_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [ProductService_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: ProductService_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [ProductService_Filter!]
+  """
+  ✨ Generated from Field `ProductService`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `ProductService`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID_Filter
+  """
+  ✨ Generated from Field `ProductService`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Filter
+  """
+  ✨ Generated from Field `ProductService`.`cnaeCode` of type `String`
+  """
+  cnaeCode: String_Filter
+  """
+  ✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `ProductService`.`description` of type `String`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `ProductService`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `ProductService`.`ncmCode` of type `String`
+  """
+  ncmCode: String_Filter
+  """
+  ✨ Generated from Field `ProductService`.`type` of type `String!`
+  """
+  type: String_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice` of type `Float!`
+  """
+  unitPrice: Float_Filter
+}
+"""
+✨ Generated first-row input type for table 'ProductService'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input ProductService_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [ProductService_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: ProductService_Filter
+}
+"""
+✨ Generated having input type for table 'ProductService'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ProductService_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [ProductService_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: ProductService_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [ProductService_Having!]
+  """
+  ✨ Generated from Field `ProductService`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`cnaeCode_count` of type `Int!`
+  """
+  cnaeCode_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`ncmCode_count` of type `Int!`
+  """
+  ncmCode_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`type_count` of type `Int!`
+  """
+  type_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_count` of type `Int!`
+  """
+  unitPrice_count: Int_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_sum` of type `Float`
+  """
+  unitPrice_sum: Float_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_avg` of type `Float`
+  """
+  unitPrice_avg: Float_Filter
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_min` of type `Float`
+  """
+  unitPrice_min: Float_Filter
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_max` of type `Float`
+  """
+  unitPrice_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'ProductService'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input ProductService_Key {
+  """
+  ✨ Generated from Field `ProductService`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ProductService`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'ProductService'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input ProductService_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: ProductService_Filter
+}
+"""
+✨ Generated order input type for table 'ProductService'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input ProductService_Order {
+  """
+  ✨ Generated from Field `ProductService`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Order
+  """
+  ✨ Generated from Field `ProductService`.`cnaeCode` of type `String`
+  """
+  cnaeCode: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`description` of type `String`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`ncmCode` of type `String`
+  """
+  ncmCode: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`type` of type `String!`
+  """
+  type: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice` of type `Float!`
+  """
+  unitPrice: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`cnaeCode_count` of type `Int!`
+  """
+  cnaeCode_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`ncmCode_count` of type `Int!`
+  """
+  ncmCode_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`type_count` of type `Int!`
+  """
+  type_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_count` of type `Int!`
+  """
+  unitPrice_count: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_sum` of type `Float`
+  """
+  unitPrice_sum: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_avg` of type `Float`
+  """
+  unitPrice_avg: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_min` of type `Float`
+  """
+  unitPrice_min: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `ProductService`.`unitPrice_max` of type `Float`
+  """
+  unitPrice_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Task'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Task_Data {
+  """
+  ✨ Generated from Field `Task`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Task`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Task`.`assigneeUserId` of type `UUID!`
+  """
+  assigneeUserId: UUID
+  """
+  ✨ `_expr` server value variant of `assigneeUserId` (✨ Generated from Field `Task`.`assigneeUserId` of type `UUID!`)
+  """
+  assigneeUserId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Task`.`assignerUserId` of type `UUID!`
+  """
+  assignerUserId: UUID
+  """
+  ✨ `_expr` server value variant of `assignerUserId` (✨ Generated from Field `Task`.`assignerUserId` of type `UUID!`)
+  """
+  assignerUserId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Task`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: UUID
+  """
+  ✨ `_expr` server value variant of `clientCompanyId` (✨ Generated from Field `Task`.`clientCompanyId` of type `UUID!`)
+  """
+  clientCompanyId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Task`.`officeId` of type `UUID!`
+  """
+  officeId: UUID
+  """
+  ✨ `_expr` server value variant of `officeId` (✨ Generated from Field `Task`.`officeId` of type `UUID!`)
+  """
+  officeId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Task`.`assigneeUser` of type `User!`
+  """
+  assigneeUser: User_Key
+  """
+  ✨ Generated from Field `Task`.`assignerUser` of type `User!`
+  """
+  assignerUser: User_Key
+  """
+  ✨ Generated from Field `Task`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Key
+  """
+  ✨ Generated from Field `Task`.`office` of type `Office!`
+  """
+  office: Office_Key
+  """
+  ✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Task`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `Task`.`description` of type `String`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `Task`.`dueDate` of type `Date!`
+  """
+  dueDate: Date
+  """
+  ✨ `_date` server value variant of `dueDate` (✨ Generated from Field `Task`.`dueDate` of type `Date!`)
+  """
+  dueDate_date: Date_Relative
+  """
+  ✨ `_expr` server value variant of `dueDate` (✨ Generated from Field `Task`.`dueDate` of type `Date!`)
+  """
+  dueDate_expr: Date_Expr
+  """
+  ✨ `_update` server value variant of `dueDate` (✨ Generated from Field `Task`.`dueDate` of type `Date!`)
+  """
+  dueDate_update: [Date_Update!]
+  """
+  ✨ Generated from Field `Task`.`priority` of type `String`
+  """
+  priority: String
+  """
+  ✨ `_expr` server value variant of `priority` (✨ Generated from Field `Task`.`priority` of type `String`)
+  """
+  priority_expr: String_Expr
+  """
+  ✨ Generated from Field `Task`.`status` of type `String!`
+  """
+  status: String
+  """
+  ✨ `_expr` server value variant of `status` (✨ Generated from Field `Task`.`status` of type `String!`)
+  """
+  status_expr: String_Expr
+  """
+  ✨ Generated from Field `Task`.`title` of type `String!`
   """
   title: String
   """
-  ✨ `_expr` server value variant of `title` (✨ Generated from Field `Movie`.`title` of type `String!`)
+  ✨ `_expr` server value variant of `title` (✨ Generated from Field `Task`.`title` of type `String!`)
   """
   title_expr: String_Expr
 }
 """
-✨ Generated filter input type for table 'Movie'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+✨ Generated filter input type for table 'Task'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
 """
-input Movie_Filter {
+input Task_Filter {
   """
   Apply multiple filter conditions using `AND` logic.
   """
-  _and: [Movie_Filter!]
+  _and: [Task_Filter!]
   """
   Negate the result of the provided filter condition.
   """
-  _not: Movie_Filter
+  _not: Task_Filter
   """
   Apply multiple filter conditions using `OR` logic.
   """
-  _or: [Movie_Filter!]
+  _or: [Task_Filter!]
   """
-  ✨ Generated from Field `Movie`.`id` of type `UUID!`
+  ✨ Generated from Field `Task`.`id` of type `UUID!`
   """
   id: UUID_Filter
   """
-  ✨ Generated from Field `Movie`.`genre` of type `String`
+  ✨ Generated from Field `Task`.`assigneeUserId` of type `UUID!`
   """
-  genre: String_Filter
+  assigneeUserId: UUID_Filter
   """
-  ✨ Generated from Field `Movie`.`imageUrl` of type `String!`
+  ✨ Generated from Field `Task`.`assignerUserId` of type `UUID!`
   """
-  imageUrl: String_Filter
+  assignerUserId: UUID_Filter
   """
-  ✨ Generated from Field `Movie`.`title` of type `String!`
+  ✨ Generated from Field `Task`.`clientCompanyId` of type `UUID!`
   """
-  title: String_Filter
+  clientCompanyId: UUID_Filter
   """
-  ✨ Generated from Field `Movie`.`reviews_on_movie` of type `[Review!]!`
+  ✨ Generated from Field `Task`.`officeId` of type `UUID!`
   """
-  reviews_on_movie: Review_ListFilter
+  officeId: UUID_Filter
   """
-  ✨ Generated from Field `Movie`.`movieMetadata_on_movie` of type `MovieMetadata`
+  ✨ Generated from Field `Task`.`assigneeUser` of type `User!`
   """
-  movieMetadata_on_movie: MovieMetadata_Filter
+  assigneeUser: User_Filter
   """
-  ✨ Generated from Field `Movie`.`users_via_Review` of type `[User!]!`
+  ✨ Generated from Field `Task`.`assignerUser` of type `User!`
   """
-  users_via_Review: User_ListFilter
-}
-"""
-✨ Generated first-row input type for table 'Movie'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
-"""
-input Movie_FirstRow {
+  assignerUser: User_Filter
   """
-  Order the result by the specified fields.
+  ✨ Generated from Field `Task`.`clientCompany` of type `ClientCompany!`
   """
-  orderBy: [Movie_Order!]
+  clientCompany: ClientCompany_Filter
   """
-  Filters rows based on the specified conditions.
+  ✨ Generated from Field `Task`.`office` of type `Office!`
   """
-  where: Movie_Filter
-}
-"""
-✨ Generated having input type for table 'Movie'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
-"""
-input Movie_Having {
+  office: Office_Filter
   """
-  Apply multiple Having conditions using `AND` logic.
+  ✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`
   """
-  _and: [Movie_Having!]
+  createdAt: Timestamp_Filter
   """
-  Whether to apply DISTINCT to the aggregate function.
-  """
-  _distinct: Boolean
-  """
-  Negate the result of the provided Having condition.
-  """
-  _not: Movie_Having
-  """
-  Apply multiple Having conditions using `OR` logic.
-  """
-  _or: [Movie_Having!]
-  """
-  ✨ Generated from Field `Movie`.`_count` of type `Int!`
-  """
-  _count: Int_Filter
-  """
-  ✨ Generated from Field `Movie`.`genre_count` of type `Int!`
-  """
-  genre_count: Int_Filter
-  """
-  ✨ Generated from Field `Movie`.`id_count` of type `Int!`
-  """
-  id_count: Int_Filter
-  """
-  ✨ Generated from Field `Movie`.`imageUrl_count` of type `Int!`
-  """
-  imageUrl_count: Int_Filter
-  """
-  ✨ Generated from Field `Movie`.`title_count` of type `Int!`
-  """
-  title_count: Int_Filter
-}
-"""
-✨ Generated key input type for table 'Movie'. It represents the primary key fields used to uniquely identify a row in the table.
-"""
-input Movie_Key {
-  """
-  ✨ Generated from Field `Movie`.`id` of type `UUID!`
-  """
-  id: UUID
-  """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Movie`.`id` of type `UUID!`)
-  """
-  id_expr: UUID_Expr
-}
-"""
-✨ Generated list filter input type for table 'Movie'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
-"""
-input Movie_ListFilter {
-  """
-  The desired number of objects that match the condition (defaults to at least one).
-  """
-  count: Int_Filter = {gt:0}
-  """
-  Condition of the related objects to filter for.
-  """
-  exist: Movie_Filter
-}
-"""
-✨ Generated order input type for table 'Movie'. This input defines the sorting order of rows in query results based on one or more fields.
-"""
-input Movie_Order {
-  """
-  ✨ Generated from Field `Movie`.`id` of type `UUID!`
-  """
-  id: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`genre` of type `String`
-  """
-  genre: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`imageUrl` of type `String!`
-  """
-  imageUrl: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`title` of type `String!`
-  """
-  title: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`_count` of type `Int!`
-  """
-  _count: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`genre_count` of type `Int!`
-  """
-  genre_count: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`id_count` of type `Int!`
-  """
-  id_count: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`imageUrl_count` of type `Int!`
-  """
-  imageUrl_count: OrderDirection
-  """
-  ✨ Generated from Field `Movie`.`title_count` of type `Int!`
-  """
-  title_count: OrderDirection
-}
-"""
-✨ Generated data input type for table 'MovieMetadata'. It includes all necessary fields for creating or upserting rows into table.
-"""
-input MovieMetadata_Data {
-  """
-  ✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`
-  """
-  id: UUID
-  """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`)
-  """
-  id_expr: UUID_Expr
-  """
-  ✨ Generated from Field `MovieMetadata`.`movieId` of type `UUID!`
-  """
-  movieId: UUID
-  """
-  ✨ `_expr` server value variant of `movieId` (✨ Generated from Field `MovieMetadata`.`movieId` of type `UUID!`)
-  """
-  movieId_expr: UUID_Expr
-  """
-  ✨ Generated from Field `MovieMetadata`.`movie` of type `Movie!`
-  """
-  movie: Movie_Key
-  """
-  ✨ Generated from Field `MovieMetadata`.`description` of type `String`
-  """
-  description: String
-  """
-  ✨ `_expr` server value variant of `description` (✨ Generated from Field `MovieMetadata`.`description` of type `String`)
-  """
-  description_expr: String_Expr
-  """
-  ✨ Generated from Field `MovieMetadata`.`rating` of type `Float`
-  """
-  rating: Float
-  """
-  ✨ `_expr` server value variant of `rating` (✨ Generated from Field `MovieMetadata`.`rating` of type `Float`)
-  """
-  rating_expr: Float_Expr
-  """
-  ✨ `_update` server value variant of `rating` (✨ Generated from Field `MovieMetadata`.`rating` of type `Float`)
-  """
-  rating_update: [Float_Update!]
-  """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear` of type `Int`
-  """
-  releaseYear: Int
-  """
-  ✨ `_expr` server value variant of `releaseYear` (✨ Generated from Field `MovieMetadata`.`releaseYear` of type `Int`)
-  """
-  releaseYear_expr: Int_Expr
-  """
-  ✨ `_update` server value variant of `releaseYear` (✨ Generated from Field `MovieMetadata`.`releaseYear` of type `Int`)
-  """
-  releaseYear_update: [Int_Update!]
-}
-"""
-✨ Generated filter input type for table 'MovieMetadata'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
-"""
-input MovieMetadata_Filter {
-  """
-  Apply multiple filter conditions using `AND` logic.
-  """
-  _and: [MovieMetadata_Filter!]
-  """
-  Negate the result of the provided filter condition.
-  """
-  _not: MovieMetadata_Filter
-  """
-  Apply multiple filter conditions using `OR` logic.
-  """
-  _or: [MovieMetadata_Filter!]
-  """
-  ✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`
-  """
-  id: UUID_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`movieId` of type `UUID!`
-  """
-  movieId: UUID_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`movie` of type `Movie!`
-  """
-  movie: Movie_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`description` of type `String`
+  ✨ Generated from Field `Task`.`description` of type `String`
   """
   description: String_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`rating` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate` of type `Date!`
   """
-  rating: Float_Filter
+  dueDate: Date_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear` of type `Int`
+  ✨ Generated from Field `Task`.`priority` of type `String`
   """
-  releaseYear: Int_Filter
+  priority: String_Filter
+  """
+  ✨ Generated from Field `Task`.`status` of type `String!`
+  """
+  status: String_Filter
+  """
+  ✨ Generated from Field `Task`.`title` of type `String!`
+  """
+  title: String_Filter
 }
 """
-✨ Generated first-row input type for table 'MovieMetadata'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+✨ Generated first-row input type for table 'Task'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
 """
-input MovieMetadata_FirstRow {
+input Task_FirstRow {
   """
   Order the result by the specified fields.
   """
-  orderBy: [MovieMetadata_Order!]
+  orderBy: [Task_Order!]
   """
   Filters rows based on the specified conditions.
   """
-  where: MovieMetadata_Filter
+  where: Task_Filter
 }
 """
-✨ Generated having input type for table 'MovieMetadata'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+✨ Generated having input type for table 'Task'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
 """
-input MovieMetadata_Having {
+input Task_Having {
   """
   Apply multiple Having conditions using `AND` logic.
   """
-  _and: [MovieMetadata_Having!]
+  _and: [Task_Having!]
   """
   Whether to apply DISTINCT to the aggregate function.
   """
@@ -351,85 +2269,93 @@ input MovieMetadata_Having {
   """
   Negate the result of the provided Having condition.
   """
-  _not: MovieMetadata_Having
+  _not: Task_Having
   """
   Apply multiple Having conditions using `OR` logic.
   """
-  _or: [MovieMetadata_Having!]
+  _or: [Task_Having!]
   """
-  ✨ Generated from Field `MovieMetadata`.`_count` of type `Int!`
+  ✨ Generated from Field `Task`.`_count` of type `Int!`
   """
   _count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`description_count` of type `Int!`
+  ✨ Generated from Field `Task`.`assigneeUserId_count` of type `Int!`
+  """
+  assigneeUserId_count: Int_Filter
+  """
+  ✨ Generated from Field `Task`.`assignerUserId_count` of type `Int!`
+  """
+  assignerUserId_count: Int_Filter
+  """
+  ✨ Generated from Field `Task`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: Int_Filter
+  """
+  ✨ Generated from Field `Task`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Task`.`description_count` of type `Int!`
   """
   description_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`id_count` of type `Int!`
+  ✨ Generated from Field `Task`.`dueDate_count` of type `Int!`
+  """
+  dueDate_count: Int_Filter
+  """
+  ✨ Generated from Field `Task`.`id_count` of type `Int!`
   """
   id_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`movieId_count` of type `Int!`
+  ✨ Generated from Field `Task`.`officeId_count` of type `Int!`
   """
-  movieId_count: Int_Filter
+  officeId_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_count` of type `Int!`
+  ✨ Generated from Field `Task`.`priority_count` of type `Int!`
   """
-  rating_count: Int_Filter
+  priority_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_count` of type `Int!`
+  ✨ Generated from Field `Task`.`status_count` of type `Int!`
   """
-  releaseYear_count: Int_Filter
+  status_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_sum` of type `Float`
+  ✨ Generated from Field `Task`.`title_count` of type `Int!`
   """
-  rating_sum: Float_Filter
+  title_count: Int_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_sum` of type `Int`
+  ✨ Generated from Field `Task`.`createdAt_min` of type `Timestamp`
   """
-  releaseYear_sum: Int_Filter
+  createdAt_min: Timestamp_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_avg` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate_min` of type `Date`
   """
-  rating_avg: Float_Filter
+  dueDate_min: Date_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_avg` of type `Float`
+  ✨ Generated from Field `Task`.`createdAt_max` of type `Timestamp`
   """
-  releaseYear_avg: Float_Filter
+  createdAt_max: Timestamp_Filter
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_min` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate_max` of type `Date`
   """
-  rating_min: Float_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_min` of type `Int`
-  """
-  releaseYear_min: Int_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`rating_max` of type `Float`
-  """
-  rating_max: Float_Filter
-  """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_max` of type `Int`
-  """
-  releaseYear_max: Int_Filter
+  dueDate_max: Date_Filter
 }
 """
-✨ Generated key input type for table 'MovieMetadata'. It represents the primary key fields used to uniquely identify a row in the table.
+✨ Generated key input type for table 'Task'. It represents the primary key fields used to uniquely identify a row in the table.
 """
-input MovieMetadata_Key {
+input Task_Key {
   """
-  ✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`
+  ✨ Generated from Field `Task`.`id` of type `UUID!`
   """
   id: UUID
   """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`)
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Task`.`id` of type `UUID!`)
   """
   id_expr: UUID_Expr
 }
 """
-✨ Generated list filter input type for table 'MovieMetadata'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+✨ Generated list filter input type for table 'Task'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
 """
-input MovieMetadata_ListFilter {
+input Task_ListFilter {
   """
   The desired number of objects that match the condition (defaults to at least one).
   """
@@ -437,420 +2363,213 @@ input MovieMetadata_ListFilter {
   """
   Condition of the related objects to filter for.
   """
-  exist: MovieMetadata_Filter
+  exist: Task_Filter
 }
 """
-✨ Generated order input type for table 'MovieMetadata'. This input defines the sorting order of rows in query results based on one or more fields.
+✨ Generated order input type for table 'Task'. This input defines the sorting order of rows in query results based on one or more fields.
 """
-input MovieMetadata_Order {
+input Task_Order {
   """
-  ✨ Generated from Field `MovieMetadata`.`id` of type `UUID!`
+  ✨ Generated from Field `Task`.`id` of type `UUID!`
   """
   id: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`movieId` of type `UUID!`
+  ✨ Generated from Field `Task`.`assigneeUserId` of type `UUID!`
   """
-  movieId: OrderDirection
+  assigneeUserId: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`movie` of type `Movie!`
+  ✨ Generated from Field `Task`.`assignerUserId` of type `UUID!`
   """
-  movie: Movie_Order
+  assignerUserId: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`description` of type `String`
+  ✨ Generated from Field `Task`.`clientCompanyId` of type `UUID!`
+  """
+  clientCompanyId: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`officeId` of type `UUID!`
+  """
+  officeId: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`assigneeUser` of type `User!`
+  """
+  assigneeUser: User_Order
+  """
+  ✨ Generated from Field `Task`.`assignerUser` of type `User!`
+  """
+  assignerUser: User_Order
+  """
+  ✨ Generated from Field `Task`.`clientCompany` of type `ClientCompany!`
+  """
+  clientCompany: ClientCompany_Order
+  """
+  ✨ Generated from Field `Task`.`office` of type `Office!`
+  """
+  office: Office_Order
+  """
+  ✨ Generated from Field `Task`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`description` of type `String`
   """
   description: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`rating` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate` of type `Date!`
   """
-  rating: OrderDirection
+  dueDate: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear` of type `Int`
+  ✨ Generated from Field `Task`.`priority` of type `String`
   """
-  releaseYear: OrderDirection
+  priority: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`_count` of type `Int!`
+  ✨ Generated from Field `Task`.`status` of type `String!`
+  """
+  status: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`title` of type `String!`
+  """
+  title: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`_count` of type `Int!`
   """
   _count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`description_count` of type `Int!`
+  ✨ Generated from Field `Task`.`assigneeUserId_count` of type `Int!`
+  """
+  assigneeUserId_count: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`assignerUserId_count` of type `Int!`
+  """
+  assignerUserId_count: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`clientCompanyId_count` of type `Int!`
+  """
+  clientCompanyId_count: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`description_count` of type `Int!`
   """
   description_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`id_count` of type `Int!`
+  ✨ Generated from Field `Task`.`dueDate_count` of type `Int!`
+  """
+  dueDate_count: OrderDirection
+  """
+  ✨ Generated from Field `Task`.`id_count` of type `Int!`
   """
   id_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`movieId_count` of type `Int!`
+  ✨ Generated from Field `Task`.`officeId_count` of type `Int!`
   """
-  movieId_count: OrderDirection
+  officeId_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_count` of type `Int!`
+  ✨ Generated from Field `Task`.`priority_count` of type `Int!`
   """
-  rating_count: OrderDirection
+  priority_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_count` of type `Int!`
+  ✨ Generated from Field `Task`.`status_count` of type `Int!`
   """
-  releaseYear_count: OrderDirection
+  status_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_sum` of type `Float`
+  ✨ Generated from Field `Task`.`title_count` of type `Int!`
   """
-  rating_sum: OrderDirection
+  title_count: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_sum` of type `Int`
+  ✨ Generated from Field `Task`.`createdAt_min` of type `Timestamp`
   """
-  releaseYear_sum: OrderDirection
+  createdAt_min: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_avg` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate_min` of type `Date`
   """
-  rating_avg: OrderDirection
+  dueDate_min: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_avg` of type `Float`
+  ✨ Generated from Field `Task`.`createdAt_max` of type `Timestamp`
   """
-  releaseYear_avg: OrderDirection
+  createdAt_max: OrderDirection
   """
-  ✨ Generated from Field `MovieMetadata`.`rating_min` of type `Float`
+  ✨ Generated from Field `Task`.`dueDate_max` of type `Date`
   """
-  rating_min: OrderDirection
-  """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_min` of type `Int`
-  """
-  releaseYear_min: OrderDirection
-  """
-  ✨ Generated from Field `MovieMetadata`.`rating_max` of type `Float`
-  """
-  rating_max: OrderDirection
-  """
-  ✨ Generated from Field `MovieMetadata`.`releaseYear_max` of type `Int`
-  """
-  releaseYear_max: OrderDirection
-}
-"""
-✨ Generated data input type for table 'Review'. It includes all necessary fields for creating or upserting rows into table.
-"""
-input Review_Data {
-  """
-  ✨ Generated from Field `Review`.`movieId` of type `UUID!`
-  """
-  movieId: UUID
-  """
-  ✨ `_expr` server value variant of `movieId` (✨ Generated from Field `Review`.`movieId` of type `UUID!`)
-  """
-  movieId_expr: UUID_Expr
-  """
-  ✨ Generated from Field `Review`.`userId` of type `String!`
-  """
-  userId: String
-  """
-  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `Review`.`userId` of type `String!`)
-  """
-  userId_expr: String_Expr
-  """
-  ✨ Generated from Field `Review`.`movie` of type `Movie!`
-  """
-  movie: Movie_Key
-  """
-  ✨ Generated from Field `Review`.`user` of type `User!`
-  """
-  user: User_Key
-  """
-  ✨ Generated from Field `Review`.`rating` of type `Int`
-  """
-  rating: Int
-  """
-  ✨ `_expr` server value variant of `rating` (✨ Generated from Field `Review`.`rating` of type `Int`)
-  """
-  rating_expr: Int_Expr
-  """
-  ✨ `_update` server value variant of `rating` (✨ Generated from Field `Review`.`rating` of type `Int`)
-  """
-  rating_update: [Int_Update!]
-  """
-  ✨ Generated from Field `Review`.`reviewDate` of type `Date!`
-  """
-  reviewDate: Date
-  """
-  ✨ `_date` server value variant of `reviewDate` (✨ Generated from Field `Review`.`reviewDate` of type `Date!`)
-  """
-  reviewDate_date: Date_Relative
-  """
-  ✨ `_expr` server value variant of `reviewDate` (✨ Generated from Field `Review`.`reviewDate` of type `Date!`)
-  """
-  reviewDate_expr: Date_Expr
-  """
-  ✨ `_update` server value variant of `reviewDate` (✨ Generated from Field `Review`.`reviewDate` of type `Date!`)
-  """
-  reviewDate_update: [Date_Update!]
-  """
-  ✨ Generated from Field `Review`.`reviewText` of type `String`
-  """
-  reviewText: String
-  """
-  ✨ `_expr` server value variant of `reviewText` (✨ Generated from Field `Review`.`reviewText` of type `String`)
-  """
-  reviewText_expr: String_Expr
-}
-"""
-✨ Generated filter input type for table 'Review'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
-"""
-input Review_Filter {
-  """
-  Apply multiple filter conditions using `AND` logic.
-  """
-  _and: [Review_Filter!]
-  """
-  Negate the result of the provided filter condition.
-  """
-  _not: Review_Filter
-  """
-  Apply multiple filter conditions using `OR` logic.
-  """
-  _or: [Review_Filter!]
-  """
-  ✨ Generated from Field `Review`.`movieId` of type `UUID!`
-  """
-  movieId: UUID_Filter
-  """
-  ✨ Generated from Field `Review`.`userId` of type `String!`
-  """
-  userId: String_Filter
-  """
-  ✨ Generated from Field `Review`.`movie` of type `Movie!`
-  """
-  movie: Movie_Filter
-  """
-  ✨ Generated from Field `Review`.`user` of type `User!`
-  """
-  user: User_Filter
-  """
-  ✨ Generated from Field `Review`.`rating` of type `Int`
-  """
-  rating: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewDate` of type `Date!`
-  """
-  reviewDate: Date_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewText` of type `String`
-  """
-  reviewText: String_Filter
-}
-"""
-✨ Generated first-row input type for table 'Review'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
-"""
-input Review_FirstRow {
-  """
-  Order the result by the specified fields.
-  """
-  orderBy: [Review_Order!]
-  """
-  Filters rows based on the specified conditions.
-  """
-  where: Review_Filter
-}
-"""
-✨ Generated having input type for table 'Review'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
-"""
-input Review_Having {
-  """
-  Apply multiple Having conditions using `AND` logic.
-  """
-  _and: [Review_Having!]
-  """
-  Whether to apply DISTINCT to the aggregate function.
-  """
-  _distinct: Boolean
-  """
-  Negate the result of the provided Having condition.
-  """
-  _not: Review_Having
-  """
-  Apply multiple Having conditions using `OR` logic.
-  """
-  _or: [Review_Having!]
-  """
-  ✨ Generated from Field `Review`.`_count` of type `Int!`
-  """
-  _count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`movieId_count` of type `Int!`
-  """
-  movieId_count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`rating_count` of type `Int!`
-  """
-  rating_count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewDate_count` of type `Int!`
-  """
-  reviewDate_count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewText_count` of type `Int!`
-  """
-  reviewText_count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`userId_count` of type `Int!`
-  """
-  userId_count: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`rating_sum` of type `Int`
-  """
-  rating_sum: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`rating_avg` of type `Float`
-  """
-  rating_avg: Float_Filter
-  """
-  ✨ Generated from Field `Review`.`rating_min` of type `Int`
-  """
-  rating_min: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewDate_min` of type `Date`
-  """
-  reviewDate_min: Date_Filter
-  """
-  ✨ Generated from Field `Review`.`rating_max` of type `Int`
-  """
-  rating_max: Int_Filter
-  """
-  ✨ Generated from Field `Review`.`reviewDate_max` of type `Date`
-  """
-  reviewDate_max: Date_Filter
-}
-"""
-✨ Generated key input type for table 'Review'. It represents the primary key fields used to uniquely identify a row in the table.
-"""
-input Review_Key {
-  """
-  ✨ Generated from Field `Review`.`movieId` of type `UUID!`
-  """
-  movieId: UUID
-  """
-  ✨ `_expr` server value variant of `movieId` (✨ Generated from Field `Review`.`movieId` of type `UUID!`)
-  """
-  movieId_expr: UUID_Expr
-  """
-  ✨ Generated from Field `Review`.`userId` of type `String!`
-  """
-  userId: String
-  """
-  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `Review`.`userId` of type `String!`)
-  """
-  userId_expr: String_Expr
-}
-"""
-✨ Generated list filter input type for table 'Review'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
-"""
-input Review_ListFilter {
-  """
-  The desired number of objects that match the condition (defaults to at least one).
-  """
-  count: Int_Filter = {gt:0}
-  """
-  Condition of the related objects to filter for.
-  """
-  exist: Review_Filter
-}
-"""
-✨ Generated order input type for table 'Review'. This input defines the sorting order of rows in query results based on one or more fields.
-"""
-input Review_Order {
-  """
-  ✨ Generated from Field `Review`.`movieId` of type `UUID!`
-  """
-  movieId: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`userId` of type `String!`
-  """
-  userId: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`movie` of type `Movie!`
-  """
-  movie: Movie_Order
-  """
-  ✨ Generated from Field `Review`.`user` of type `User!`
-  """
-  user: User_Order
-  """
-  ✨ Generated from Field `Review`.`rating` of type `Int`
-  """
-  rating: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewDate` of type `Date!`
-  """
-  reviewDate: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewText` of type `String`
-  """
-  reviewText: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`_count` of type `Int!`
-  """
-  _count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`movieId_count` of type `Int!`
-  """
-  movieId_count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`rating_count` of type `Int!`
-  """
-  rating_count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewDate_count` of type `Int!`
-  """
-  reviewDate_count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewText_count` of type `Int!`
-  """
-  reviewText_count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`userId_count` of type `Int!`
-  """
-  userId_count: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`rating_sum` of type `Int`
-  """
-  rating_sum: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`rating_avg` of type `Float`
-  """
-  rating_avg: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`rating_min` of type `Int`
-  """
-  rating_min: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewDate_min` of type `Date`
-  """
-  reviewDate_min: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`rating_max` of type `Int`
-  """
-  rating_max: OrderDirection
-  """
-  ✨ Generated from Field `Review`.`reviewDate_max` of type `Date`
-  """
-  reviewDate_max: OrderDirection
+  dueDate_max: OrderDirection
 }
 """
 ✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
 """
 input User_Data {
   """
-  ✨ Generated from Field `User`.`id` of type `String!`
+  ✨ Generated from Field `User`.`id` of type `UUID!`
   """
-  id: String
+  id: UUID
   """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `String!`)
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
   """
-  id_expr: String_Expr
+  id_expr: UUID_Expr
   """
-  ✨ Generated from Field `User`.`username` of type `String!`
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
   """
-  username: String
+  createdAt: Timestamp
   """
-  ✨ `_expr` server value variant of `username` (✨ Generated from Field `User`.`username` of type `String!`)
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
   """
-  username_expr: String_Expr
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: String
+  """
+  ✨ `_expr` server value variant of `displayName` (✨ Generated from Field `User`.`displayName` of type `String!`)
+  """
+  displayName_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String!`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: String
+  """
+  ✨ `_expr` server value variant of `passwordHash` (✨ Generated from Field `User`.`passwordHash` of type `String!`)
+  """
+  passwordHash_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`phone` of type `String`
+  """
+  phone: String
+  """
+  ✨ `_expr` server value variant of `phone` (✨ Generated from Field `User`.`phone` of type `String`)
+  """
+  phone_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String
+  """
+  ✨ `_expr` server value variant of `photoUrl` (✨ Generated from Field `User`.`photoUrl` of type `String`)
+  """
+  photoUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: String
+  """
+  ✨ `_expr` server value variant of `role` (✨ Generated from Field `User`.`role` of type `String!`)
+  """
+  role_expr: String_Expr
 }
 """
 ✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
@@ -869,21 +2588,53 @@ input User_Filter {
   """
   _or: [User_Filter!]
   """
-  ✨ Generated from Field `User`.`id` of type `String!`
+  ✨ Generated from Field `User`.`id` of type `UUID!`
   """
-  id: String_Filter
+  id: UUID_Filter
   """
-  ✨ Generated from Field `User`.`username` of type `String!`
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
   """
-  username: String_Filter
+  createdAt: Timestamp_Filter
   """
-  ✨ Generated from Field `User`.`reviews_on_user` of type `[Review!]!`
+  ✨ Generated from Field `User`.`displayName` of type `String!`
   """
-  reviews_on_user: Review_ListFilter
+  displayName: String_Filter
   """
-  ✨ Generated from Field `User`.`movies_via_Review` of type `[Movie!]!`
+  ✨ Generated from Field `User`.`email` of type `String!`
   """
-  movies_via_Review: Movie_ListFilter
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: String_Filter
+  """
+  ✨ Generated from Field `User`.`phone` of type `String`
+  """
+  phone: String_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String_Filter
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: String_Filter
+  """
+  ✨ Generated from Field `User`.`documents_on_uploaderUser` of type `[Document!]!`
+  """
+  documents_on_uploaderUser: Document_ListFilter
+  """
+  ✨ Generated from Field `User`.`invoices_on_issuerUser` of type `[Invoice!]!`
+  """
+  invoices_on_issuerUser: Invoice_ListFilter
+  """
+  ✨ Generated from Field `User`.`tasks_on_assigneeUser` of type `[Task!]!`
+  """
+  tasks_on_assigneeUser: Task_ListFilter
+  """
+  ✨ Generated from Field `User`.`tasks_on_assignerUser` of type `[Task!]!`
+  """
+  tasks_on_assignerUser: Task_ListFilter
 }
 """
 ✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
@@ -923,26 +2674,58 @@ input User_Having {
   """
   _count: Int_Filter
   """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
   ✨ Generated from Field `User`.`id_count` of type `Int!`
   """
   id_count: Int_Filter
   """
-  ✨ Generated from Field `User`.`username_count` of type `Int!`
+  ✨ Generated from Field `User`.`passwordHash_count` of type `Int!`
   """
-  username_count: Int_Filter
+  passwordHash_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`phone_count` of type `Int!`
+  """
+  phone_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`role_count` of type `Int!`
+  """
+  role_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
 }
 """
 ✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
 """
 input User_Key {
   """
-  ✨ Generated from Field `User`.`id` of type `String!`
+  ✨ Generated from Field `User`.`id` of type `UUID!`
   """
-  id: String
+  id: UUID
   """
-  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `String!`)
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
   """
-  id_expr: String_Expr
+  id_expr: UUID_Expr
 }
 """
 ✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
@@ -962,23 +2745,79 @@ input User_ListFilter {
 """
 input User_Order {
   """
-  ✨ Generated from Field `User`.`id` of type `String!`
+  ✨ Generated from Field `User`.`id` of type `UUID!`
   """
   id: OrderDirection
   """
-  ✨ Generated from Field `User`.`username` of type `String!`
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
   """
-  username: OrderDirection
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phone` of type `String`
+  """
+  phone: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: OrderDirection
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: OrderDirection
   """
   ✨ Generated from Field `User`.`_count` of type `Int!`
   """
   _count: OrderDirection
   """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
   ✨ Generated from Field `User`.`id_count` of type `Int!`
   """
   id_count: OrderDirection
   """
-  ✨ Generated from Field `User`.`username_count` of type `Int!`
+  ✨ Generated from Field `User`.`passwordHash_count` of type `Int!`
   """
-  username_count: OrderDirection
+  passwordHash_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phone_count` of type `Int!`
+  """
+  phone_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`role_count` of type `Int!`
+  """
+  role_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
 }

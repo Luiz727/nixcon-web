@@ -11,3 +11,85 @@ I0906 17:38:42.497262   52034 installsdk.go:55] Package @dataconnect/generated i
 I0906 17:38:42.497346   52034 load.go:109] Finished reloading
 I0906 17:38:42.547470   52034 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001
 I0906 17:38:42.676063   52034 engine.go:171] [/emulator/studio 15c8] ExecuteGraphqlRead IntrospectionQuery: succeeded. 
+I0906 17:42:52.506176   52034 load.go:31] Reloading schema and connectors...
+E0906 17:42:52.516741   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:47:35: Undefined directive oneToMany.
+I0906 17:42:52.517716   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/query.gql [5099B] main/mutation.gql [13679B] prelude.gql [73251B] main/implicit.gql [1261B] main/input.gql [28173B] main/relation.gql [13742B] 
+I0906 17:42:52.517745   52034 load.go:74] Finished reloading
+I0906 17:44:02.506830   52034 load.go:31] Reloading schema and connectors...
+E0906 17:44:02.511018   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:30:4: Directive auth is not applicable on OBJECT.
+I0906 17:44:02.518693   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: prelude.gql [73251B] main/implicit.gql [1261B] main/input.gql [28173B] main/relation.gql [13742B] main/query.gql [5099B] main/mutation.gql [13679B] 
+I0906 17:44:02.518789   52034 load.go:74] Finished reloading
+I0906 17:45:32.502130   52034 load.go:31] Reloading schema and connectors...
+E0906 17:45:32.507452   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:27:6: Cannot redeclare type Query.
+I0906 17:45:32.508525   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/query.gql [5099B] main/mutation.gql [13679B] main/implicit.gql [1261B] main/input.gql [28173B] prelude.gql [73251B] main/relation.gql [13742B] 
+I0906 17:45:32.510413   52034 load.go:74] Finished reloading
+I0906 17:46:02.503621   52034 load.go:31] Reloading schema and connectors...
+E0906 17:46:02.507073   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:23:6: Cannot redeclare type Query.
+I0906 17:46:02.508867   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: prelude.gql [73251B] main/mutation.gql [13679B] main/implicit.gql [1261B] main/input.gql [28173B] main/relation.gql [13742B] main/query.gql [5099B] 
+I0906 17:46:02.508905   52034 load.go:74] Finished reloading
+I0906 17:48:02.506233   52034 load.go:31] Reloading schema and connectors...
+E0906 17:48:02.511539   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:21:6: Cannot redeclare type Query.
+I0906 17:48:02.517254   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: prelude.gql [73251B] main/implicit.gql [1261B] main/input.gql [28173B] main/relation.gql [13742B] main/query.gql [5099B] main/mutation.gql [13679B] 
+I0906 17:48:02.517355   52034 load.go:74] Finished reloading
+E0906 17:52:02.513049   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:52:12.501833   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:52:22.510206   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:52:32.511694   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:52:42.502212   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:52:52.502072   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:53:02.510214   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:53:12.502062   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:53:22.510210   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:53:32.502712   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:53:42.502901   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+I0906 17:53:52.510522   52034 load.go:31] Reloading schema and connectors...
+I0906 17:53:52.615454   52034 control.go:94] [/emulator/studio 15c8] UpdateResources(): done
+Connector "example": sources: example/mutations.gql [1243B] example/queries.gql [1801B] 
+I0906 17:53:52.789043   52034 codegen.go:82] [connector "example" javascriptSdk] Generating sources into "/home/user/studio/src/dataconnect-generated"
+I0906 17:53:52.853033   52034 codegen.go:82] [connector "example" javascriptSdk] Generating sources into "/home/user/studio/functions/src/dataconnect-generated"
+I0906 17:53:52.883079   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/implicit.gql [1261B] main/input.gql [28173B] main/relation.gql [13742B] main/query.gql [5099B] main/mutation.gql [13679B] prelude.gql [73251B] 
+I0906 17:53:52.896308   52034 collector.go:107] connector "example" javascriptSdk wrote into "/home/user/studio/src/dataconnect-generated"
+Generated sources: index.d.ts [8025B] index.cjs.js [4049B] package.json [863B] react/index.d.ts [3961B] react/index.cjs.js [3439B] react/esm/index.esm.js [3269B] esm/index.esm.js [3559B] esm/package.json [17B] README.md [40931B] react/package.json [460B] react/esm/package.json [17B] react/README.md [48299B] 
+I0906 17:53:52.927276   52034 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I0906 17:53:52.932290   52034 collector.go:107] connector "example" javascriptSdk wrote into "/home/user/studio/functions/src/dataconnect-generated"
+Generated sources: index.d.ts [8025B] esm/index.esm.js [3559B] esm/package.json [17B] index.cjs.js [4049B] package.json [637B] README.md [40804B] 
+I0906 17:53:52.940494   52034 installsdk.go:86] Running command: /usr/bin/npm install file:src/dataconnect-generated
+I0906 17:54:54.674929   52034 load.go:109] Finished reloading
+E0906 17:55:42.502249   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:55:52.511162   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:56:02.502633   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:56:12.502078   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:56:22.504249   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+E0906 17:56:32.511437   52034 watch.go:31] Failed to load config from "/home/user/studio/dataconnect": could not read connector.yaml at `/home/user/studio/dataconnect/example/connector.yaml`: open /home/user/studio/dataconnect/example/connector.yaml: no such file or directory
+I0906 17:56:42.501993   52034 load.go:31] Reloading schema and connectors...
+E0906 17:56:42.506737   52034 load.go:73] Could not load sources: 
+Errors: schema/schema.gql:21:6: Cannot redeclare type Query.
+I0906 17:56:42.507734   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/mutation.gql [13679B] main/implicit.gql [1261B] main/input.gql [28173B] prelude.gql [73251B] main/relation.gql [13742B] main/query.gql [5099B] 
+I0906 17:56:42.507762   52034 load.go:74] Finished reloading
+I0906 18:03:22.504579   52034 load.go:31] Reloading schema and connectors...
+I0906 18:03:22.681199   52034 control.go:94] [/emulator/studio 15c8] UpdateResources(): done
+Schema: sources: schema/schema.gql [1483B] 
+Connector "example": sources: example/queries.gql [768B] 
+I0906 18:03:22.914816   52034 codegen.go:82] [connector "example" javascriptSdk] Generating sources into "/home/user/studio/src/dataconnect-generated"
+I0906 18:03:22.941417   52034 codegen.go:82] [connector "example" javascriptSdk] Generating sources into "/home/user/studio/functions/src/dataconnect-generated"
+I0906 18:03:22.963176   52034 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/query.gql [8899B] main/mutation.gql [24035B] prelude.gql [73251B] main/implicit.gql [4397B] main/input.gql [83248B] main/relation.gql [41636B] 
+I0906 18:03:22.975811   52034 collector.go:107] connector "example" javascriptSdk wrote into "/home/user/studio/src/dataconnect-generated"
+Generated sources: package.json [863B] README.md [19605B] react/esm/package.json [17B] react/index.cjs.js [1636B] index.d.ts [3682B] esm/index.esm.js [1635B] index.cjs.js [1860B] react/index.d.ts [1918B] react/package.json [460B] react/esm/index.esm.js [1561B] react/README.md [27477B] esm/package.json [17B] 
+I0906 18:03:22.981664   52034 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I0906 18:03:22.984398   52034 collector.go:107] connector "example" javascriptSdk wrote into "/home/user/studio/functions/src/dataconnect-generated"
+Generated sources: package.json [637B] README.md [19478B] index.d.ts [3682B] esm/index.esm.js [1635B] esm/package.json [17B] index.cjs.js [1860B] 
+I0906 18:03:22.988488   52034 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I0906 18:03:22.988910   52034 load.go:109] Finished reloading
