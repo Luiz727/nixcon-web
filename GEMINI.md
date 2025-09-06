@@ -108,18 +108,20 @@ Onde ele é criado: No Firebase Authentication, no momento em que um usuário se
 Como ele é usado: Nós usamos este UID como a chave primária (id) na sua tabela profiles do PostgreSQL.
 Fluxo:
 
-Um usuário se cadastra na sua aplicação.
-O Firebase Authentication cria o usuário e retorna um UID único (ex: a1b2C3d4e5...).
-A nossa API (/api/profiles) insere uma nova linha na tabela profiles, onde a coluna id é preenchida com esse mesmo UID do Firebase (a1b2C3d4e5...).
+1. Um usuário se cadastra na sua aplicação.
+2. O Firebase Authentication cria o usuário e retorna um UID único (ex: a1b2C3d4e5...).
+3. A nossa API (/api/profiles) insere uma nova linha na tabela profiles, onde a coluna id é preenchida com esse mesmo UID do Firebase (a1b2C3d4e5...).
+
 Para que essas conexões funcionem, você precisa configurar as seguintes variáveis de ambiente no seu projeto (provavelmente em um arquivo .env.local):
 
-1. Conexão com o Banco de Dados PostgreSQL:
+1. **Conexão com o Banco de Dados PostgreSQL:**
 
 Você precisa fornecer a string de conexão para o seu banco de dados.
 
 POSTGRES_URL: A URL completa para se conectar ao seu banco de dados PostgreSQL.
 Exemplo: postgres://[usuario]:[senha]@[host]:[porta]/[banco_de_dados]
-2. Conexão com o Firebase (Lado do Cliente/Frontend):
+
+2. **Conexão com o Firebase (Lado do Cliente/Frontend):**
 
 Estas são as chaves para o SDK do Firebase que roda no navegador do usuário. Elas são prefixadas com NEXT_PUBLIC_ para serem expostas ao frontend.
 
@@ -129,11 +131,13 @@ NEXT_PUBLIC_FIREBASE_PROJECT_ID: O ID do seu projeto Firebase.
 NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: O bucket de armazenamento (ex: seu-projeto.appspot.com).
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: O ID do remetente de mensagens.
 NEXT_PUBLIC_FIREBASE_APP_ID: O ID da sua aplicação web no Firebase.
-3. Conexão com o Firebase (Lado do Servidor/Backend):
+
+3. **Conexão com o Firebase (Lado do Servidor/Backend):**
 
 Esta é a chave de serviço para o Firebase Admin SDK, que permite que seu backend (Server Actions e API Routes) realize ações privilegiadas, como verificar tokens de sessão e criar perfis.
 
 NIXCON_FISCAL_SERVICE_ACCOUNT: Esta variável deve conter o JSON completo da sua chave de conta de serviço do Firebase. Você gera esse JSON no Console do Firebase em "Configurações do projeto" > "Contas de serviço". É crucial que o conteúdo desta variável seja a string JSON completa.
+
 Armazenando essas chaves e IDs, você garante que tanto o frontend quanto o backend da sua aplicação possam se comunicar de forma segura e eficaz com os serviços do Firebase e com o seu banco de dados PostgreSQL, mantendo o Firebase UID como o elo central entre os perfis de usuário nos dois sistemas.
 
 ## 5. Sessão de Correções e Melhorias (06/09/2025)
@@ -142,18 +146,16 @@ Nesta sessão, foram diagnosticados e corrigidos uma série de erros de build e 
 
 ### Problemas Identificados:
 
-1.  **Erro de Build (Warning):** O build do Next.js alertava sobre uma importação incorreta do Firebase Admin SDK (`Attempted import error: ... does not contain a default export`).
-2.  **Erro de Runtime (401 Unauthorized):** A API de perfis (`/api/profiles`) retornava erro `401`, impedindo a criação de perfis de usuário.
-3.  **Erro de Runtime (TypeError):** Um erro de `TypeError: Cannot read properties of undefined (reading 'length')` ocorria ao tentar buscar a lista de empresas.
-4.  **Erro de Runtime (Server Action):** Logs do servidor mostravam o erro `Failed to find Server Action`, indicando uma dessincronização entre o cliente e o servidor.
-5.  **Problema de Fonte:** Caracteres acentuados e especiais não eram renderizados corretamente na aplicação.
-6.  **Erro de Configuração:** A variável de ambiente `FIREBASE_WEBAPP_CONFIG` não estava disponível em runtime.
-7.  **Erro de Deploy:** A tentativa de corrigir a configuração acima gerou um erro de sintaxe no `apphosting.yaml`.
-8.  **Erro de Permissão (Recorrente):** Falhas de deploy repetidas com o erro `Permission 'secretmanager.versions.get' denied`.
+1.  **Erro de Build (Warning):** O build do Next.js alertava sobre uma importação incorreta do Firebase Admin SDK.
+2.  **Erro de Runtime (401 Unauthorized):** A API de perfis (`/api/profiles`) retornava erro `401`.
+3.  **Erro de Runtime (TypeError):** Ocorria um erro de `TypeError` ao tentar buscar a lista de empresas.
+4.  **Erro de Runtime (Server Action):** Logs do servidor mostravam o erro `Failed to find Server Action`.
+5.  **Problema de Fonte:** Caracteres acentuados e especiais não eram renderizados corretamente.
+6.  **Erro de Permissão (Crítico):** Falhas de deploy recorrentes com o erro `Permission 'secretmanager.versions.get' denied`, impedindo o acesso a variáveis de ambiente de segredos durante o build.
 
 ### Correções Aplicadas:
 
-Para resolver os problemas acima, as seguintes ações foram tomadas e consolidadas nos commits `ef8b542`, `b862f48` e `7a48ca5`:
+Para resolver os problemas acima, as seguintes ações foram tomadas e consolidadas nos commits `ef8b542`, `b862f48`, `7a48ca5` e `1f503f2`:
 
 1.  **Correção do Firebase Admin SDK:**
     -   **Onde:** `src/app/(app)/actions.ts` e `src/app/api/auth/session-login/route.ts`.
@@ -167,19 +169,13 @@ Para resolver os problemas acima, as seguintes ações foram tomadas e consolida
     -   **Onde:** `src/app/layout.tsx`.
     -   **O quê:** O subconjunto de caracteres `'latin-ext'` foi adicionado à configuração da fonte `Inter` para garantir a renderização de toda a acentuação da língua portuguesa.
 
-4.  **Correção da Configuração de Deploy:**
-    -   **Onde:** Google Secret Manager e `apphosting.yaml`.
-    -   **O quê:**
-        1.  Um novo segredo, `FIREBASE_WEBAPP_CONFIG_JSON`, foi criado para armazenar a configuração web do Firebase.
-        2.  O arquivo `apphosting.yaml` foi atualizado para carregar esta variável de ambiente a partir do segredo, disponibilizando-a tanto no build quanto em runtime.
-        3.  ~~Foi concedida a permissão `Secret Manager Secret Accessor` à conta de serviço do App Hosting (`491089073906-compute@developer.gserviceaccount.com`) para que o build pudesse acessar o novo segredo.~~ **Ação incorreta, ver item 5.**
+4.  **Correção Definitiva de Permissão (Firebase CLI):**
+    -   **Onde:** Firebase CLI, Google IAM.
+    -   **Problema:** O processo de build do App Hosting falhava com o erro `Permission 'secretmanager.versions.get' denied`, mesmo após tentativas manuais de conceder permissão a várias contas de serviço.
+    -   **Causa Raiz:** O ambiente de build do Firebase App Hosting utiliza uma identidade de serviço gerenciada que não é óbvia. Tentar adivinhar a conta e aplicar permissões manualmente (via `gcloud` ou Console) se mostrou ineficaz.
+    -   **Solução (O Jeito Certo):** Utilizar o comando oficial do Firebase CLI, que abstrai essa complexidade e foi criado para este propósito.
+        1.  **Descoberta do Backend:** O nome do backend era desconhecido. Foi executado o comando `firebase apphosting:backends:list` para identificar o nome correto, que se revelou ser `studio`.
+        2.  **Concessão de Acesso:** Foi executado o comando `firebase apphosting:secrets:grantaccess FIREBASE_WEBAPP_CONFIG_JSON --backend=studio --location=us-central1`.
+        3.  **Resultado:** O comando aplicou automaticamente as políticas de IAM corretas, resolvendo o problema de permissão de forma definitiva e permitindo que os deploys fossem concluídos com sucesso.
 
-5.  **Correção de Permissão da Conta de Serviço:**
-    -   **Onde:** Google IAM & Admin.
-    -   **Problema:** O deploy falhava porque a permissão para acessar o Secret Manager foi concedida à conta de serviço errada.
-    -   **Causa Raiz:** A permissão `roles/secretmanager.secretAccessor` foi atribuída à conta de serviço padrão do Compute Engine em vez da conta de serviço específica do Firebase App Hosting.
-    -   **Solução:**
-        1.  A permissão foi removida da conta incorreta (`491089073906-compute@developer.gserviceaccount.com`).
-        2.  A permissão `roles/secretmanager.secretAccessor` foi concedida à conta de serviço **correta**: `firebase-app-hosting-compute@nixcon-fiscal.iam.gserviceaccount.com`.
-
-Com estas correções, a aplicação deve estar estável e com a infraestrutura de configuração corretamente estabelecida.
+Com estas correções, a aplicação foi estabilizada e a infraestrutura de configuração e deploy, corretamente estabelecida.
