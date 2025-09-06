@@ -1,23 +1,69 @@
+import { onUserCreate } from "firebase-functions/v2/auth";
+import { initializeApp } from "firebase-admin/app";
+import { Pool } from "pg";
+import { setGlobalOptions } from "firebase-functions/v2";
 
-// Temporarily disabling the main function to test the deployment process.
-// import { onUserCreate } from "firebase-functions/v2/auth";
-// import { initializeApp } from "firebase-admin/app";
-// import { Pool } from "pg";
-// import { setGlobalOptions } from "firebase-functions/v2";
+// Set global options for the region
+setGlobalOptions({ region: "us-central1" });
 
-// setGlobalOptions({ region: "us-central1" });
-// initializeApp();
-// const pool = new Pool({
-//   user: process.env.DB_USER,
-//   host: process.env.DB_HOST,
-//   database: process.env.DB_NAME,
-//   password: process.env.DB_PASS,
-//   port: Number(process.env.DB_PORT) || 5432,
-// });
-// export const syncuserprofile = onUserCreate(async (event) => {
-//   // ... implementation commented out
-// });
+initializeApp();
 
-// Exporting only the test function
-export * from "./hello";
+// Initialize pg Pool
+// Ensure these environment variables are set in your Cloud Function's runtime environment
+const pool = new Pool({
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASS,
+  port: Number(process.env.DB_PORT) || 5432,
+});
 
+// This function triggers *after* a new user is created in Firebase Authentication.
+export const syncuserprofile = onUserCreate(async (event) => {
+  const { uid, email } = event.data;
+  
+  if (!email) {
+    console.log(`User ${uid} has no email, skipping profile creation.`);
+    return;
+  }
+
+  const client = await pool.connect();
+  
+  try {
+    await client.query("BEGIN");
+
+    // 1. Insert into profiles table, linking it with the Firebase UID.
+    const profileInsertResult = await client.query(
+      "INSERT INTO profiles (id, email) VALUES ($1, $2) RETURNING id",
+      [uid, email]
+    );
+    const newProfileId = profileInsertResult.rows[0].id;
+    
+    // 2. Create a default company for the new user.
+    const userDisplayName = event.data.displayName || email.split("@")[0];
+    const defaultCompanyName = `Empresa de ${userDisplayName}`;
+    
+    const companyInsertResult = await client.query(
+      "INSERT INTO companies (name) VALUES ($1) RETURNING id",
+      [defaultCompanyName]
+    );
+    const newCompanyId = companyInsertResult.rows[0].id;
+
+    // 3. Create the association in the user_companies table, making the user an admin of their new company.
+    await client.query(
+      "INSERT INTO user_companies (profile_id, company_id, role) VALUES ($1, $2, $3)",
+      [newProfileId, newCompanyId, "admin"]
+    );
+    
+    await client.query("COMMIT");
+    console.log(`Successfully created profile, company, and association for user ${uid}.`);
+
+  } catch (error) {
+    await client.query("ROLLBACK");
+    // Log the error in detail. Do not re-throw, as this would cause a retry loop.
+    // The user already exists in Auth, but profile creation failed. This needs to be monitored.
+    console.error(`FATAL: Error syncing user ${uid}. Database transaction rolled back.`, error);
+  } finally {
+    client.release();
+  }
+});

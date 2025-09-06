@@ -1,5 +1,7 @@
 {
   "projects": {
     "default": "nixcon-fiscal"
-  }
+  },
+  "targets": {},
+  "etags": {}
 }
