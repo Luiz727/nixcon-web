@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "nixcon-fiscal",
+  "private_key_id": "e57c601213f29c325b5a5ac6e63a9b19ba7af176",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC60FMpGu04GMxn\nmFsfUhB4bDE+97bs5rM8VyvWzSRV9b+yLTtkkN/dd5ENV5v5Jtl1sNJ/LXAQJ5iZ\n7Nhoa6agUHgsr8gxvrnaUeDVYTTQC/Dyqin1qpFKGbxwt21CS0S5UzeYXLQJhGPe\nXxbdG9+OcTYTVU1rKAAUlDHlhWx53ZT6J8Id0Aj5Ux0CHsElle/CjN9bwt5G0HOb\n1HUl9tOS6qfLACunwzgj/DKDeC88vDVHu7pcI5Xlzp1OKkHyHkXnwYh/iLrz53+v\niAfBtWMuItXIJfjgSW0Nihj96HdVTXd2yJw3LSxPLhDkpOm0vbhfJXCC/A5dV3mi\nPf/+wqZxAgMBAAECggEAA5Z8rQ1sq5HOWy78kQgXyOL1udUyw4SqweiVWaAW/TpQ\nXtuqMwQ/8xZDcujRK2J+Sq8FW+vuJbac960qJYHrxqhvpmwPLDq9gbPmMt2Vu2kp\n938iedViH5+JlEtG4z8O0tWw+6bMI7f8iF4gfPP2wdrqxEmfHa+8UKjdTHXY335E\nMkzJZZy9EMO9cner1VBxzlts8nHZPIvqgLtJPzGeO0TcAwGqW+0RK/fk08DXPFQF\nadDST5AeBqmraRmj05nOozihgH7sbx3eMsAvUp5bo84X7KgkUFJ3yncK0JlPTBXW\nEZht+P4i7FcSaMW5obPfafugI/TYefGYlqlDLo38AQKBgQDq3DSdh1ZAt3sMCI38\nxx8H3MXo6dAY2O0vlh2r8G3LeDr23PXwhrak+o2/21mThmsFljAbysvJY+nI66MA\ncoxQnSNYUrehgxukhHw8xV9KzM8cAXurUgUoKvC4Q08Fm9XfqDo8s5LyIO2qBmGL\n6zzt1jJmdJlztUK92jMxAKIJ7QKBgQDLoQEI+zGk9+re5hVzoE5oJCu24NZciQsN\nYdMhHIu5jQpp6AEBCu21HujcwyuPRWIwIizzGYbu7M2g1qdWq3D15VfNxsOfQ0+o\nDyvp34UX8LQNSNI9u4gK7sTHT3SVgi+PyXAWi/yvXzOjpUliyO0J4uhNZTxHYJvP\nzAE2n4RuFQKBgQDIJUTJgk4k9Lftt1SZOG/fWWtnY+otYqAuz3UV090daqaFPiRx\nB7yat9MYzyt1JzYJGsaAyMAGLhlLWlQcy4F8KY23dTZ8c6iY+TaO63yb2BIfwbvM\ncidm5cEipmmvU/Bdm5WVqUrvANTI8osqnBvea42j9nXXP39TH6JEfk+YuQKBgQCv\n6rZkNe7boDrOumOJ8tIJ8kW5xmAqrVJZC0xE7M5hTNHUUNSdO/3EXaG7Jvl42u5K\nuxuuIT2LKBU1gHwsygvaw3mpkq/p5VLp08GSWMI4voAugdzv7BVJrKFftur3RvMj\n+1jUgbeZIlwQYnkV2JO/2MHsKyt6VqIFUS8zK3hTSQKBgARhdsDpcZOm5MR+3F1Q\nNzsJNLY+jwMtzsBskME7LhRqkl/+2llu+osIC8hgKmBks+2FA/iWPwxvy6VKDGTT\n5drkj2mhDctBJRFW36oP4Tka/eoJ+jtdhJ4EtBef4ZlRgbCMhsnqqM3wj8L+SYdf\n1bimmNdgljo43mciBWnJcR4/\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@nixcon-fiscal.iam.gserviceaccount.com",
+  "client_id": "105061802072573493134",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40nixcon-fiscal.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
