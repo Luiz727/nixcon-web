@@ -54,12 +54,12 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
       } finally {
         setLoading(false);
       }
-    } else if (!user && !loading) {
+    } else if (!user) {
       setCompanies([]);
       setSelectedCompany(null);
       setLoading(false);
     }
-  }, [user, loading]);
+  }, [user]);
 
   useEffect(() => {
     refreshCompanies();

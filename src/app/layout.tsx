@@ -6,7 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 // Load the Inter font with the latin subset
 const inter = Inter({ 
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-inter', // Optional: Define a CSS variable
 });
 
