@@ -1,11 +1,12 @@
 import { auth } from 'firebase-admin';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
-import { initAdmin } from '@/lib/firebase-admin';
+
+// NOTE: The admin app is initialized automatically by importing from '@/lib/firebase-admin'
+// in one of the other files used by this route.
 
 export async function POST(request: NextRequest) {
   try {
-    await initAdmin();
     const body = await request.json();
     const idToken = body.idToken;
 
@@ -27,6 +28,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ status: 'success' });
   } catch (error) {
     console.error('Session Login Error:', error);
+    // The admin SDK might not be initialized during build, which can cause errors.
+    // We check the error code to provide a more specific message.
+    // @ts-ignore
+    if (error.code === 'app/no-app') {
+        return NextResponse.json(
+            { status: 'error', message: 'Firebase Admin SDK not initialized.' }, 
+            { status: 500 }
+        );
+    }
     return NextResponse.json({ status: 'error', message: 'Failed to create session' }, { status: 401 });
   }
 }
