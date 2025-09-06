@@ -135,3 +135,43 @@ Esta é a chave de serviço para o Firebase Admin SDK, que permite que seu backe
 
 NIXCON_FISCAL_SERVICE_ACCOUNT: Esta variável deve conter o JSON completo da sua chave de conta de serviço do Firebase. Você gera esse JSON no Console do Firebase em "Configurações do projeto" > "Contas de serviço". É crucial que o conteúdo desta variável seja a string JSON completa.
 Armazenando essas chaves e IDs, você garante que tanto o frontend quanto o backend da sua aplicação possam se comunicar de forma segura e eficaz com os serviços do Firebase e com o seu banco de dados PostgreSQL, mantendo o Firebase UID como o elo central entre os perfis de usuário nos dois sistemas.
+
+## 5. Sessão de Correções e Melhorias (06/09/2025)
+
+Nesta sessão, foram diagnosticados e corrigidos uma série de erros de build e de runtime que estavam impedindo o funcionamento correto da aplicação.
+
+### Problemas Identificados:
+
+1.  **Erro de Build (Warning):** O build do Next.js alertava sobre uma importação incorreta do Firebase Admin SDK (`Attempted import error: ... does not contain a default export`).
+2.  **Erro de Runtime (401 Unauthorized):** A API de perfis (`/api/profiles`) retornava erro `401`, impedindo a criação de perfis de usuário.
+3.  **Erro de Runtime (TypeError):** Um erro de `TypeError: Cannot read properties of undefined (reading 'length')` ocorria ao tentar buscar a lista de empresas.
+4.  **Erro de Runtime (Server Action):** Logs do servidor mostravam o erro `Failed to find Server Action`, indicando uma dessincronização entre o cliente e o servidor.
+5.  **Problema de Fonte:** Caracteres acentuados e especiais não eram renderizados corretamente na aplicação.
+6.  **Erro de Configuração:** A variável de ambiente `FIREBASE_WEBAPP_CONFIG` não estava disponível em runtime.
+7.  **Erro de Deploy:** A tentativa de corrigir a configuração acima gerou um erro de sintaxe no `apphosting.yaml`.
+8.  **Erro de Permissão:** A correção do `apphosting.yaml` revelou que o serviço de build não tinha permissão para ler o segredo criado.
+
+### Correções Aplicadas:
+
+Para resolver os problemas acima, as seguintes ações foram tomadas e consolidadas nos commits `ef8b542` e `b862f48`:
+
+1.  **Correção do Firebase Admin SDK:**
+    -   **Onde:** `src/app/(app)/actions.ts` e `src/app/api/auth/session-login/route.ts`.
+    -   **O quê:** A importação foi alterada de `import admin from ...` para `import { getAdminAuth } from ...` para alinhar com a implementação singleton que usa exportação nomeada.
+
+2.  **Correção da Lógica do Contexto:**
+    -   **Onde:** `src/contexts/CompanyContext.tsx`.
+    -   **O quê:** A dependência `loading` foi removida do `useCallback` da função `refreshCompanies` para eliminar uma condição de corrida que causava o `TypeError`.
+
+3.  **Correção da Fonte:**
+    -   **Onde:** `src/app/layout.tsx`.
+    -   **O quê:** O subconjunto de caracteres `'latin-ext'` foi adicionado à configuração da fonte `Inter` para garantir a renderização de toda a acentuação da língua portuguesa.
+
+4.  **Correção da Configuração de Deploy:**
+    -   **Onde:** Google Secret Manager e `apphosting.yaml`.
+    -   **O quê:**
+        1.  Um novo segredo, `FIREBASE_WEBAPP_CONFIG_JSON`, foi criado para armazenar a configuração web do Firebase.
+        2.  O arquivo `apphosting.yaml` foi atualizado para carregar esta variável de ambiente a partir do segredo, disponibilizando-a tanto no build quanto em runtime.
+        3.  Foi concedida a permissão `Secret Manager Secret Accessor` à conta de serviço do App Hosting (`491089073906-compute@developer.gserviceaccount.com`) para que o build pudesse acessar o novo segredo.
+
+Com estas correções, a aplicação deve estar estável e com a infraestrutura de configuração corretamente estabelecida.
