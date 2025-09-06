@@ -149,11 +149,11 @@ Nesta sessão, foram diagnosticados e corrigidos uma série de erros de build e 
 5.  **Problema de Fonte:** Caracteres acentuados e especiais não eram renderizados corretamente na aplicação.
 6.  **Erro de Configuração:** A variável de ambiente `FIREBASE_WEBAPP_CONFIG` não estava disponível em runtime.
 7.  **Erro de Deploy:** A tentativa de corrigir a configuração acima gerou um erro de sintaxe no `apphosting.yaml`.
-8.  **Erro de Permissão:** A correção do `apphosting.yaml` revelou que o serviço de build não tinha permissão para ler o segredo criado.
+8.  **Erro de Permissão (Recorrente):** Falhas de deploy repetidas com o erro `Permission 'secretmanager.versions.get' denied`.
 
 ### Correções Aplicadas:
 
-Para resolver os problemas acima, as seguintes ações foram tomadas e consolidadas nos commits `ef8b542` e `b862f48`:
+Para resolver os problemas acima, as seguintes ações foram tomadas e consolidadas nos commits `ef8b542`, `b862f48` e `7a48ca5`:
 
 1.  **Correção do Firebase Admin SDK:**
     -   **Onde:** `src/app/(app)/actions.ts` e `src/app/api/auth/session-login/route.ts`.
@@ -172,6 +172,14 @@ Para resolver os problemas acima, as seguintes ações foram tomadas e consolida
     -   **O quê:**
         1.  Um novo segredo, `FIREBASE_WEBAPP_CONFIG_JSON`, foi criado para armazenar a configuração web do Firebase.
         2.  O arquivo `apphosting.yaml` foi atualizado para carregar esta variável de ambiente a partir do segredo, disponibilizando-a tanto no build quanto em runtime.
-        3.  Foi concedida a permissão `Secret Manager Secret Accessor` à conta de serviço do App Hosting (`491089073906-compute@developer.gserviceaccount.com`) para que o build pudesse acessar o novo segredo.
+        3.  ~~Foi concedida a permissão `Secret Manager Secret Accessor` à conta de serviço do App Hosting (`491089073906-compute@developer.gserviceaccount.com`) para que o build pudesse acessar o novo segredo.~~ **Ação incorreta, ver item 5.**
+
+5.  **Correção de Permissão da Conta de Serviço:**
+    -   **Onde:** Google IAM & Admin.
+    -   **Problema:** O deploy falhava porque a permissão para acessar o Secret Manager foi concedida à conta de serviço errada.
+    -   **Causa Raiz:** A permissão `roles/secretmanager.secretAccessor` foi atribuída à conta de serviço padrão do Compute Engine em vez da conta de serviço específica do Firebase App Hosting.
+    -   **Solução:**
+        1.  A permissão foi removida da conta incorreta (`491089073906-compute@developer.gserviceaccount.com`).
+        2.  A permissão `roles/secretmanager.secretAccessor` foi concedida à conta de serviço **correta**: `firebase-app-hosting-compute@nixcon-fiscal.iam.gserviceaccount.com`.
 
 Com estas correções, a aplicação deve estar estável e com a infraestrutura de configuração corretamente estabelecida.
