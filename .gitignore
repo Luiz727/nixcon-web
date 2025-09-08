@@ -44,3 +44,4 @@ dataconnect-debug.log
 # credentials and secrets
 credentials.json
 .env
+.trae/
