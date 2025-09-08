@@ -1,8 +1,8 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-export default function RootPage() {
-  const sessionCookie = cookies().get('session')?.value;
+export default async function RootPage() {
+  const sessionCookie = (await cookies()).get('session')?.value;
 
   if (sessionCookie) {
     redirect('/dashboard');

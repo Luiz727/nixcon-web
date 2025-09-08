@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 export async function POST() {
   try {
-    cookies().delete('session');
+    (await cookies()).delete('session');
     return NextResponse.json({ status: 'success' });
   } catch (error) {
     console.error('Session Logout Error:', error);

@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
 
     const sessionCookie = await auth().createSessionCookie(idToken, { expiresIn });
-    cookies().set('session', sessionCookie, {
+    (await cookies()).set('session', sessionCookie, {
       maxAge: expiresIn,
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

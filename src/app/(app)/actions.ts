@@ -13,7 +13,7 @@ interface Company {
 export async function getCompaniesForUser(): Promise<Company[]> {
   try {
     // 1. Get the session cookie
-    const sessionCookie = cookies().get('session')?.value || '';
+    const sessionCookie = (await cookies()).get('session')?.value || '';
 
     // 2. Verify the session cookie with Firebase Admin
     const decodedClaims = await getAdminAuth().verifySessionCookie(sessionCookie, true /** checkRevoked */);
