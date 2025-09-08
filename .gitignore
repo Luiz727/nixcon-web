@@ -35,3 +35,12 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# firebase
+.firebase/
+firebase-debug.log
+dataconnect-debug.log
+
+# credentials and secrets
+credentials.json
+.env
